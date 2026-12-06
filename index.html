@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>引玉 ideahunt · 主题入口 | 一个主题，一个世界</title>
+  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信。">
+  <link rel="canonical" href="https://www.ideahunt.top/">
+  <meta name="theme-color" content="#141519">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="引玉 ideahunt">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="引玉 ideahunt · 主题入口">
+  <meta property="og:description" content="选一关，开始读。每个人生问题，都值得一个慢慢读的主题页。">
+  <meta property="og:url" content="https://www.ideahunt.top/">
+  <meta name="twitter:card" content="summary">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <style>
+    :root{
+      --bg:#141519; --surface:#1C1E24; --line:#2C2E36;
+      --ink:#ECE9E2; --muted:#9C978B;
+      --lvl-gold:#D9A441; --lvl-teal:#3CA98B;
+      --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+      --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",ui-monospace,monospace;
+      --fs-h1:clamp(2.75rem, 11vw, 5rem);
+      --fs-h2:clamp(2rem, 8vw, 3.5rem);
+      --fs-lead:clamp(1.25rem, 5.5vw, 1.75rem);
+      --fs-body:clamp(1.125rem, 4.8vw, 1.5rem);
+      --fs-small:clamp(1rem, 4.2vw, 1.125rem);
+      --ease-out:cubic-bezier(.22,1,.36,1);
+      --d-ui:200ms;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      font-family:var(--font-sans);
+      font-size:var(--fs-body);
+      line-height:1.72;
+      color:var(--ink);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--ink);text-decoration:none}
+    h1,h2{line-height:1.14;font-weight:900;text-wrap:balance}
+    p{text-wrap:pretty}
+
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+    a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+    /* 页头 */
+    .site-header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(20,21,25,.88);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .site-header__inner{
+      display:flex;align-items:center;justify-content:space-between;
+      height:60px;max-width:1080px;margin:0 auto;padding:0 20px;
+    }
+    .site-brand{display:flex;align-items:baseline;gap:8px;min-height:44px;color:var(--ink)}
+    .site-brand__name{font-weight:800;font-size:19px;letter-spacing:1px}
+    .site-brand__domain{color:var(--muted);font-size:var(--fs-small)}
+    .site-count{
+      font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);
+      letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;
+    }
+
+    /* Hero */
+    .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+    .hero__kicker{
+      font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);
+      letter-spacing:3px;text-transform:uppercase;
+    }
+    .hero__title{font-size:var(--fs-h1);margin:14px 0 6px;letter-spacing:-.5px}
+    .hero__en{font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);letter-spacing:4px;text-transform:uppercase}
+    .hero__lead{max-width:34em;margin-top:22px;color:#C9C5BB;font-size:var(--fs-body)}
+    .hero__stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+    .hero__stats span{font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);letter-spacing:1px}
+    .hero__stats b{display:block;font-size:var(--fs-h2);color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums}
+
+    /* 关卡选择 */
+    .levels{padding:56px 0 72px}
+    .levels-head{margin-bottom:28px}
+    .levels-head h2{font-size:var(--fs-h2)}
+    .levels-head p{margin-top:10px;color:var(--muted);font-size:var(--fs-body)}
+    .levels-grid{display:grid;gap:16px}
+    .level{
+      position:relative;display:block;padding:24px 22px 22px;
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;
+      min-height:120px;overflow:hidden;
+      transition:transform var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
+    }
+    .level::before{
+      content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+      background:linear-gradient(90deg,var(--lvl),transparent);
+    }
+    .level__no{font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:2px;color:var(--lvl)}
+    .level__title{display:block;margin-top:10px;font-size:var(--fs-lead);font-weight:800;color:var(--ink)}
+    .level__desc{display:block;margin-top:8px;color:#BFBBB1;font-size:var(--fs-body);max-width:40em}
+    .level__tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .level__tag{
+      font-size:var(--fs-small);color:var(--muted);border:1px solid var(--line);
+      border-radius:20px;padding:3px 11px;letter-spacing:1px;
+    }
+    .level__arrow{
+      position:absolute;right:22px;top:22px;font-size:24px;color:var(--lvl);
+      transition:transform var(--d-ui) var(--ease-out);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .level:hover{border-color:var(--lvl);transform:translateY(-3px)}
+      .level:hover .level__arrow{transform:translateX(4px)}
+    }
+    .level:active{transform:translateY(1px)}
+
+    .levels-more{
+      margin-top:26px;text-align:center;font-family:var(--font-mono);
+      color:var(--muted);font-size:var(--fs-small);letter-spacing:2px;
+    }
+
+    /* 页脚 */
+    .site-footer{border-top:1px solid var(--line);padding:52px 22px;text-align:center}
+    .site-footer__domain{display:inline-block;color:var(--ink);font-weight:800;font-size:var(--fs-lead);min-height:48px}
+    .site-footer__domain:hover{color:#fff}
+    .site-footer__line{margin-top:10px;color:var(--muted);font-size:var(--fs-small)}
+    .site-footer__meta{margin-top:6px;color:var(--muted);font-size:var(--fs-small)}
+
+    /* 入场与揭示 */
+    html.js [data-enter]{opacity:0;animation:fade-up .7s var(--ease-out) forwards}
+    html.js [data-enter]:nth-child(2){animation-delay:.1s}
+    html.js [data-enter]:nth-child(3){animation-delay:.2s}
+    html.js [data-enter]:nth-child(4){animation-delay:.3s}
+    html.js .levels-grid [data-enter]:nth-child(1){animation-delay:.32s}
+    html.js .levels-grid [data-enter]:nth-child(2){animation-delay:.42s}
+    @keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+    /* 页间转场（与主题页共用） */
+    @view-transition{navigation:auto}
+    ::view-transition-old(root){animation:vt-out .32s var(--ease-out) both}
+    ::view-transition-new(root){animation:vt-in .5s var(--ease-out) both}
+    @keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+    @keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+
+    @media (min-width:48rem){
+      .hero{padding:96px 0 64px}
+      .levels-grid{grid-template-columns:1fr 1fr}
+      .level{padding:28px 26px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+      html.js [data-enter]{opacity:1 !important;transform:none !important;animation:none !important}
+      ::view-transition-old(root),::view-transition-new(root){animation:none !important}
+    }
+    @media (max-width:380px){
+      .wrap{padding:0 16px}
+      .site-header__inner{padding:0 16px}
+      .level__arrow{right:16px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="https://www.ideahunt.top/" aria-label="引玉 ideahunt 主站">
+        <span class="site-brand__name">引玉</span>
+        <span class="site-brand__domain">ideahunt.top</span>
+      </a>
+      <span class="site-count">2 个主题</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="hero__kicker" data-enter>IDEAHUNT · 主题入口</p>
+        <h1 class="hero__title" data-enter>引玉 ideahunt</h1>
+        <p class="hero__en" data-enter>One topic, one world</p>
+        <p class="hero__lead" data-enter>这里是主题网页的入口。每一个主题，都是一个可以独立打开、慢慢读的长页面——从一个人生教训，到一种被误解的能力。选一关，开始读。</p>
+        <div class="hero__stats">
+          <span data-enter><b>2</b>个主题 · 已上线</span>
+          <span data-enter><b>2</b>个世界 · 独立成篇</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="levels" aria-labelledby="levels-title">
+      <div class="wrap">
+        <header class="levels-head">
+          <h2 id="levels-title" data-enter>选择关卡</h2>
+          <p data-enter>每个主题独立成篇，手机上慢慢读。点击进入。</p>
+        </header>
+        <div class="levels-grid">
+          <a class="level" href="./warren-buffett/" style="--lvl:var(--lvl-gold)" data-enter>
+            <span class="level__no">LEVEL 01</span>
+            <span class="level__title">沃伦·巴菲特的一生</span>
+            <span class="level__desc">从奥马哈少年到复利之神。60 年，1 美元变 55,024 美元——一条时间线、一张复利账本，和他留下的最后一课。</span>
+            <span class="level__tags">
+              <span class="level__tag">传记</span>
+              <span class="level__tag">投资</span>
+              <span class="level__tag">复利</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="level" href="./how-to-be-confident/" style="--lvl:var(--lvl-teal)" data-enter>
+            <span class="level__no">LEVEL 02</span>
+            <span class="level__title">如何自信</span>
+            <span class="level__desc">自信不是天生的性格，而是可以练成的能力。拆掉误解，看清原理，从六个小练习开始建立底气。</span>
+            <span class="level__tags">
+              <span class="level__tag">心理</span>
+              <span class="level__tag">成长</span>
+              <span class="level__tag">练习</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="levels-more" data-enter>更多主题 · 正在路上</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="site-footer__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
+      <p class="site-footer__line">引玉 ideahunt · 一个主题，一个世界。</p>
+      <p class="site-footer__meta">© <span data-year>2026</span> 引玉 ideahunt. 主题入口。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nodes = document.querySelectorAll('[data-year]');
+      var y = String(new Date().getFullYear());
+      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = y;
+    })();
+  </script>
+</body>
+</html>
