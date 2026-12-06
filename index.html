@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>引玉 ideahunt · 主题入口 | 一个主题，一个世界</title>
-  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信。">
+  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能。">
   <link rel="canonical" href="https://www.ideahunt.top/">
   <meta name="theme-color" content="#141519">
   <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141519'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23ECE9E2' stroke-width='2'/%3E%3Crect x='26' y='26' width='12' height='12' fill='%23F04A12'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="引玉 ideahunt">
   <meta property="og:locale" content="zh_CN">
@@ -20,7 +21,7 @@
     :root{
       --bg:#141519; --surface:#1C1E24; --line:#2C2E36;
       --ink:#ECE9E2; --muted:#9C978B;
-      --lvl-gold:#D9A441; --lvl-teal:#3CA98B;
+      --lvl-gold:#D9A441; --lvl-teal:#3CA98B; --lvl-signal:#F04A12;
       --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
       --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",ui-monospace,monospace;
       --fs-h1:clamp(2.75rem, 11vw, 5rem);
@@ -32,7 +33,7 @@
       --d-ui:200ms;
     }
     *{margin:0;padding:0;box-sizing:border-box}
-    html{-webkit-text-size-adjust:100%}
+    html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
     body{
       font-family:var(--font-sans);
       font-size:var(--fs-body);
@@ -49,6 +50,15 @@
 
     a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 
+    .skip-link{
+      position:fixed;top:8px;left:8px;z-index:100;
+      display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;
+      background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:700;
+      transform:translateY(-160%);transition:transform 160ms var(--ease-out);
+    }
+    .skip-link:focus{transform:none;outline-color:var(--lvl-signal)}
+    #main:focus{outline:none}
+
     /* 页头 */
     .site-header{
       position:sticky;top:0;z-index:50;
@@ -60,7 +70,7 @@
       display:flex;align-items:center;justify-content:space-between;
       height:60px;max-width:1080px;margin:0 auto;padding:0 20px;
     }
-    .site-brand{display:flex;align-items:baseline;gap:8px;min-height:44px;color:var(--ink)}
+    .site-brand{display:flex;align-items:baseline;gap:8px;min-height:48px;color:var(--ink)}
     .site-brand__name{font-weight:800;font-size:19px;letter-spacing:1px}
     .site-brand__domain{color:var(--muted);font-size:var(--fs-small)}
     .site-count{
@@ -134,19 +144,23 @@
     html.js [data-enter]:nth-child(4){animation-delay:.3s}
     html.js .levels-grid [data-enter]:nth-child(1){animation-delay:.32s}
     html.js .levels-grid [data-enter]:nth-child(2){animation-delay:.42s}
+    html.js .levels-grid [data-enter]:nth-child(3){animation-delay:.52s}
     @keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
     /* 页间转场（与主题页共用） */
     @view-transition{navigation:auto}
-    ::view-transition-old(root){animation:vt-out .32s var(--ease-out) both}
-    ::view-transition-new(root){animation:vt-in .5s var(--ease-out) both}
-    @keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
-    @keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+    ::view-transition-old(root){animation:vt-out .28s var(--ease-out) both}
+    ::view-transition-new(root){animation:vt-in .46s var(--ease-out) both}
+    @keyframes vt-out{to{opacity:.72}}
+    @keyframes vt-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
     @media (min-width:48rem){
       .hero{padding:96px 0 64px}
       .levels-grid{grid-template-columns:1fr 1fr}
       .level{padding:28px 26px}
+    }
+    @media (min-width:64rem){
+      .levels-grid{grid-template-columns:repeat(3,1fr)}
     }
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -161,17 +175,18 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-brand" href="https://www.ideahunt.top/" aria-label="引玉 ideahunt 主站">
         <span class="site-brand__name">引玉</span>
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
-      <span class="site-count">2 个主题</span>
+      <span class="site-count">3 个主题</span>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="wrap">
         <p class="hero__kicker" data-enter>IDEAHUNT · 主题入口</p>
@@ -179,8 +194,8 @@
         <p class="hero__en" data-enter>One topic, one world</p>
         <p class="hero__lead" data-enter>这里是主题网页的入口。每一个主题，都是一个可以独立打开、慢慢读的长页面——从一个人生教训，到一种被误解的能力。选一关，开始读。</p>
         <div class="hero__stats">
-          <span data-enter><b>2</b>个主题 · 已上线</span>
-          <span data-enter><b>2</b>个世界 · 独立成篇</span>
+          <span data-enter><b>3</b>个主题 · 已上线</span>
+          <span data-enter><b>3</b>个世界 · 独立成篇</span>
         </div>
       </div>
     </section>
@@ -211,6 +226,17 @@
               <span class="level__tag">心理</span>
               <span class="level__tag">成长</span>
               <span class="level__tag">练习</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="level" href="./ai-era-human-skills/" style="--lvl:var(--lvl-signal)" data-enter>
+            <span class="level__no">LEVEL 03</span>
+            <span class="level__title">AI 时代，人类仍然需要哪些技能？</span>
+            <span class="level__desc">执行变便宜，判断、信任和担责变贵。你点名的 5 项能力，加上补充的 7 项，组成一张 12 项能力 + 1 个元能力的冷色施工图。</span>
+            <span class="level__tags">
+              <span class="level__tag">AI</span>
+              <span class="level__tag">技能</span>
+              <span class="level__tag">职场</span>
             </span>
             <span class="level__arrow" aria-hidden="true">→</span>
           </a>
