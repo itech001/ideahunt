@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>引玉 ideahunt · 主题入口 | 一个主题，一个世界</title>
-  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能。">
+  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能、睡眠、关系。">
   <link rel="canonical" href="https://www.ideahunt.top/">
   <meta name="theme-color" content="#141519">
   <meta name="color-scheme" content="dark">
@@ -22,6 +22,7 @@
       --bg:#141519; --surface:#1C1E24; --line:#2C2E36;
       --ink:#ECE9E2; --muted:#9C978B;
       --lvl-gold:#D9A441; --lvl-teal:#3CA98B; --lvl-signal:#F04A12;
+      --lvl-night:#9A8DE6; --lvl-vermilion:#C2452E;
       --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
       --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",ui-monospace,monospace;
       --fs-h1:clamp(2.75rem, 11vw, 5rem);
@@ -153,6 +154,8 @@
     html.js .levels-grid [data-enter]:nth-child(1){animation-delay:.32s}
     html.js .levels-grid [data-enter]:nth-child(2){animation-delay:.42s}
     html.js .levels-grid [data-enter]:nth-child(3){animation-delay:.52s}
+    html.js .levels-grid [data-enter]:nth-child(4){animation-delay:.62s}
+    html.js .levels-grid [data-enter]:nth-child(5){animation-delay:.72s}
     @keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
     /* 页间转场（与主题页共用） */
@@ -194,7 +197,7 @@
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
       <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
-      <span class="site-count">3 个主题</span>
+      <span class="site-count">5 个主题</span>
     </div>
   </header>
 
@@ -206,8 +209,8 @@
         <p class="hero__en" data-enter>One topic, one world</p>
         <p class="hero__lead" data-enter>这里是主题网页的入口。每一个主题，都是一个可以独立打开、慢慢读的长页面——从一个人生教训，到一种被误解的能力。选一关，开始读。</p>
         <div class="hero__stats">
-          <span data-enter><b>3</b>个主题 · 已上线</span>
-          <span data-enter><b>3</b>个世界 · 独立成篇</span>
+          <span data-enter><b>5</b>个主题 · 已上线</span>
+          <span data-enter><b>5</b>个世界 · 独立成篇</span>
         </div>
       </div>
     </section>
@@ -249,6 +252,28 @@
               <span class="level__tag">AI</span>
               <span class="level__tag">技能</span>
               <span class="level__tag">职场</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="level" href="./how-to-sleep/" style="--lvl:var(--lvl-night)" data-enter>
+            <span class="level__no">LEVEL 04</span>
+            <span class="level__title">睡眠：被当成可选项的底层能力</span>
+            <span class="level__desc">少睡不是省时间，是把判断力、情绪和长期健康一起抵押。看懂两套系统与睡眠周期，算清缺口账单，用六个练习和一张 14 天重启表把睡眠放回优先级。</span>
+            <span class="level__tags">
+              <span class="level__tag">健康</span>
+              <span class="level__tag">习惯</span>
+              <span class="level__tag">恢复</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="level" href="./relationships/" style="--lvl:var(--lvl-vermilion)" data-enter>
+            <span class="level__no">LEVEL 05</span>
+            <span class="level__title">关系：成年人为什么会孤独</span>
+            <span class="level__desc">孤独不是没人陪，而是期望的联系和实际拥有的联系差了一截。看清四个断点与三层关系，做一次自检，用六个练习和一套冲突修复方法，把关系重新接上。</span>
+            <span class="level__tags">
+              <span class="level__tag">关系</span>
+              <span class="level__tag">孤独</span>
+              <span class="level__tag">沟通</span>
             </span>
             <span class="level__arrow" aria-hidden="true">→</span>
           </a>
