@@ -44,6 +44,15 @@
   --hud-h: 32px;
   --wrap: min(1120px, calc(100% - 40px));
   --scroll-offset: calc(var(--header-h) + var(--hud-h) + 14px + env(safe-area-inset-top));
+
+  /* 映射到通用 deck 外壳消费的 token */
+  --bg: var(--paper);
+  --text: var(--ink);
+  --accent: var(--signal);
+  --accent-soft: var(--signal-dark);
+  --rule: var(--line);
+  --rule-strong: var(--line-soft);
+  --surface: var(--card);
 }
 
 *,
@@ -128,27 +137,7 @@ strong {
   outline-color: var(--paper);
 }
 
-.skip-link {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 10px 16px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: var(--fs-small);
-  font-weight: 800;
-  transform: translateY(-160%);
-  transition: transform var(--d-ui) var(--ease-out);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-  outline-color: var(--signal);
-}
+/* 跳过链接：由 ../assets/deck.css 提供 */
 
 #main:focus {
   outline: none;
@@ -862,30 +851,7 @@ strong {
   line-height: 1.6;
 }
 
-.skill__tag {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  grid-column: 2;
-  min-height: 28px;
-  padding: 3px 8px;
-  border: 1px solid;
-  font-size: var(--fs-small);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-}
-
-.skill__tag--you {
-  border-color: var(--signal);
-  background: var(--signal-soft);
-  color: var(--signal-dark);
-}
-
-.skill__tag--add {
-  border-color: var(--blue);
-  background: var(--blue-soft);
-  color: var(--blue);
-}
+/* 标签已移除：12 项能力并列，不再区分来源 */
 
 .meta-skill {
   margin-top: 24px;
@@ -962,10 +928,6 @@ strong {
 
 .skill-note__aside h3 {
   font-size: var(--fs-h3);
-}
-
-.skill-note__aside .skill__tag {
-  grid-column: 2;
 }
 
 .skill-note__body p {
@@ -1481,14 +1443,9 @@ html.js .hero__stats {
   }
 
   .skill {
-    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: 4px 14px;
     padding: 16px 0;
-  }
-
-  .skill__tag {
-    grid-column: 3;
-    grid-row: 1;
   }
 
   .skill-note {
@@ -1641,3 +1598,157 @@ html.js .hero__stats {
     width: 100%;
   }
 }
+
+/* ============================================================
+   deck 模式适配：在 ../assets/deck.css 之上叠加本主题内容组件
+   ============================================================ */
+
+/* 内容区宽度 */
+.slide__inner { max-width: 70rem; }
+.slide--cover .slide__inner { max-width: 52rem; }
+
+/* 章节小标签 */
+.slide-tag {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 20px;
+  color: var(--signal-dark);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+}
+.slide-tag::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+/* 深色结尾页（资料） */
+.slide--dark {
+  background: var(--footer);
+  color: var(--footer-text);
+}
+.slide--dark .slide-tag { color: var(--signal-on-dark); }
+.slide--dark .slide-tag::after {
+  background: linear-gradient(90deg, rgba(255, 138, 99, 0.55), transparent);
+}
+.slide--dark .sources__title { color: var(--footer-text); margin-bottom: 14px; }
+.slide--dark .sources { background: transparent; padding: 0; }
+.slide--dark .sources li {
+  border-left-color: rgba(255, 138, 99, 0.4);
+  color: var(--footer-muted);
+}
+.sources__title { font-size: var(--fs-h2); margin-bottom: 14px; }
+
+.closing-links {
+  display: flex; flex-wrap: wrap; gap: 8px 26px;
+  margin: 26px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(233, 239, 242, 0.18);
+}
+.closing__domain {
+  color: var(--signal-on-dark);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  min-height: 44px;
+}
+.closing__domain:hover { color: var(--paper); }
+.closing__line { color: var(--footer-text); font-size: var(--fs-body); margin: 8px 0 6px; }
+.closing__meta { color: var(--footer-muted); font-size: var(--fs-small); margin: 4px 0 0; font-family: var(--font-mono); }
+
+/* ---------- 从哪里开始（start） ---------- */
+.start-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+.start-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--signal);
+  border-radius: 2px;
+}
+.start-card__pain {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.start-card__arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  color: var(--signal);
+  font-size: var(--fs-h3);
+  font-weight: 900;
+  line-height: 1;
+}
+.start-card__skill {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.start-card__skill strong { color: var(--signal-dark); font-weight: 900; }
+.start-card__why {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+
+@media (min-width: 48rem) {
+  .start-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* deck 模式小屏紧凑 */
+@media (max-width: 30rem) {
+  :root {
+    --fs-h1: clamp(2.1rem, 11vw, 2.7rem);
+    --fs-h2: clamp(1.55rem, 7.2vw, 1.95rem);
+    --fs-h3: clamp(1.15rem, 5.4vw, 1.35rem);
+    --fs-lead: clamp(0.98rem, 4.4vw, 1.1rem);
+    --fs-body: clamp(0.92rem, 4vw, 1.02rem);
+    --fs-small: clamp(0.82rem, 3.6vw, 0.92rem);
+    --lh-body: 1.58;
+  }
+  .slide { --header-h: 42px; --nav-h: 78px; }
+  .slide__inner { gap: 12px; }
+  .slide p { margin-bottom: 0.5em; }
+  .chapter-head { margin-bottom: 10px; gap: 5px; }
+  .chapter-head h2 { line-height: 1.15; margin: 0; }
+  .chapter-head p { margin: 0; }
+  .stack { gap: 10px; }
+  .layer { padding: 11px 13px; gap: 7px; }
+  .layer__head { gap: 8px; }
+  .meta-skill { padding: 11px 13px; }
+  .skill { padding: 9px 11px; gap: 8px; }
+  .skill-notes { gap: 10px; }
+  .skill-note { padding: 11px 13px; gap: 8px; }
+  .skill-note__aside { width: 32px; }
+  .skill-note__drill { padding: 8px 10px; font-size: 0.9em; }
+  .principles { gap: 10px; }
+  .principle { padding: 10px 12px; }
+  .priceboard__col { padding: 11px 12px; }
+  .plan { gap: 9px; }
+  .plan__row { padding: 9px 10px; gap: 8px; }
+  .source-line { margin-top: 8px; }
+  .stack .skill { padding: 7px 10px; gap: 7px; }
+  .stack .skill h4 { font-size: 1em; margin: 0; }
+  .stack .skill p { font-size: 0.88em; margin: 0; line-height: 1.5; }
+  .meta-skill { padding: 10px 12px; gap: 6px; }
+  .meta-skill h3 { margin: 0; }
+  .meta-skill__formula { font-size: 0.92em; padding: 8px 10px; }
+  .index-row { padding: 9px 10px; gap: 10px; }
+  .start-card { padding: 13px; }
+  .start-card__arrow { font-size: 1.3rem; }
+  .closing-links { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 22.5rem) {
+  .slide { --header-h: 40px; --nav-h: 74px; }
+}
+

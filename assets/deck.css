@@ -1,0 +1,399 @@
+/* 引玉 ideahunt · 通用全屏翻页 deck 外壳
+   主题无关：各主题通过 CSS 变量提供配色与字体。
+   桌面：一页一屏 + 分层进入（PPT 感）
+   手机：横向滑动 + 弹跳刻度 + 触感反馈（游戏感）
+   无 JS / prefers-reduced-motion 均有兜底。 */
+
+:root {
+  /* 主题 token（各主题在自己的 page.css 覆盖；此处给深色默认） */
+  --deck-bg: var(--bg, #0b0f16);
+  --deck-text: var(--text, #e7e1d4);
+  --deck-muted: var(--muted, #a9a394);
+  --deck-accent: var(--accent, #d6b36a);
+  --deck-accent-soft: var(--accent-soft, #e3c98d);
+  --deck-rule: var(--rule, rgba(214, 179, 106, 0.2));
+  --deck-rule-strong: var(--rule-strong, rgba(214, 179, 106, 0.42));
+  --deck-surface: var(--surface, #0c1322);
+
+  --deck-font-sans: var(--font-sans, system-ui, -apple-system, sans-serif);
+  --deck-font-serif: var(--font-serif, Georgia, "Songti SC", serif);
+
+  --deck-ease: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  --deck-ease-arcade: var(--ease-arcade, cubic-bezier(0.34, 1.56, 0.64, 1));
+  --deck-d-enter: var(--d-enter, 560ms);
+  --deck-d-ui: var(--d-ui, 200ms);
+
+  --deck-header-h: var(--header-h, 56px);
+  --deck-nav-h: var(--nav-h, 104px);
+  --deck-max: var(--deck-maxw, 72.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: var(--deck-bg);
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--deck-bg);
+  color: var(--deck-text);
+  font-family: var(--deck-font-sans);
+  line-height: var(--lh-body, 1.66);
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--deck-accent); text-decoration: none; }
+
+:link, :visited { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--deck-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--deck-accent);
+  color: var(--deck-bg);
+}
+
+/* 跳过链接 */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  background: var(--deck-accent);
+  color: var(--deck-bg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 2px;
+}
+.skip-link:focus { top: 12px; color: var(--deck-bg); }
+
+/* ---------- 页头：演示信息条 ---------- */
+.deck-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 900;
+  background: color-mix(in srgb, var(--deck-bg) 82%, transparent);
+  border-bottom: 1px solid var(--deck-rule);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.deck-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: var(--deck-max);
+  height: var(--deck-header-h);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+  padding-top: env(safe-area-inset-top);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--deck-text);
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+.brand__name {
+  font-family: var(--deck-font-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+.brand__domain {
+  color: var(--deck-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.deck-bar__ideas {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--deck-rule-strong);
+  border-radius: 999px;
+  color: var(--deck-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+  transition: color var(--deck-d-ui) var(--deck-ease), border-color var(--deck-d-ui) var(--deck-ease), transform 100ms var(--deck-ease-arcade);
+}
+.deck-bar__ideas span { font-size: 0.7rem; }
+.deck-bar__ideas:active { transform: scale(0.94); }
+
+.deck-bar__chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  color: var(--deck-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck-bar__chapter::before {
+  content: "";
+  width: 5px; height: 5px;
+  flex: 0 0 auto;
+  background: var(--deck-accent);
+  transform: rotate(45deg);
+}
+
+.deck-bar__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  color: var(--deck-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.deck-bar__count b { color: var(--deck-accent); font-weight: 700; }
+.deck-bar__count i { font-style: normal; }
+
+.deck-bar__progress {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: color-mix(in srgb, var(--deck-accent) 10%, transparent);
+  overflow: hidden;
+}
+.deck-bar__progress i {
+  display: block; height: 100%;
+  background: var(--deck-accent);
+  transform: scaleX(var(--deck-progress, 0.05));
+  transform-origin: left center;
+  transition: transform 420ms var(--deck-ease);
+}
+
+@media (max-width: 30rem) {
+  .brand__domain { display: none; }
+  .deck-bar__ideas { display: none; }
+}
+@media (max-width: 22.5rem) {
+  .deck-bar__chapter { display: none; }
+}
+
+/* ---------- 演示框架 ---------- */
+.deck {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.deck__slides {
+  display: flex;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.deck__slides::-webkit-scrollbar { display: none; }
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding:
+    calc(var(--deck-header-h) + env(safe-area-inset-top) + 18px)
+    clamp(16px, 4vw, 56px)
+    calc(var(--deck-nav-h) + env(safe-area-inset-bottom) + 10px);
+  scrollbar-width: none;
+}
+.slide::-webkit-scrollbar { display: none; }
+
+.slide__inner {
+  width: 100%;
+  max-width: 60rem;
+  margin-block: auto;
+  margin-inline: auto;
+}
+.slide__inner--wide { max-width: var(--deck-max); }
+
+/* ---------- 底部翻页条 ---------- */
+.deck-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 7px 9px;
+  background: color-mix(in srgb, var(--deck-bg) 86%, transparent);
+  border: 1px solid var(--deck-rule);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+.deck-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  padding: 0;
+  border: 1px solid var(--deck-rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--deck-text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--deck-d-ui) var(--deck-ease),
+    border-color var(--deck-d-ui) var(--deck-ease),
+    color var(--deck-d-ui) var(--deck-ease),
+    transform 130ms var(--deck-ease-arcade),
+    opacity var(--deck-d-ui) var(--deck-ease);
+}
+.deck-nav__btn:active { transform: scale(0.88); }
+.deck-nav__btn[disabled] { opacity: 0.3; cursor: default; }
+
+.deck-nav__ticks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+  max-width: 56vw;
+  overflow: hidden;
+}
+
+.deck-nav__tick {
+  display: block;
+  width: 6px; height: 3px;
+  padding: 0; border: 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--deck-accent) 34%, transparent);
+  cursor: pointer;
+  transition: width 260ms var(--deck-ease), background-color 260ms var(--deck-ease);
+}
+.deck-nav__tick[aria-current="true"] {
+  width: 18px;
+  background: var(--deck-accent);
+}
+
+/* 游戏感：刻度激活时弹跳一下 */
+@keyframes deck-tick-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.9) translateY(-1px); }
+  100% { transform: scale(1); }
+}
+.deck-nav__tick.is-pop {
+  animation: deck-tick-pop 340ms var(--deck-ease-arcade);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-bar__ideas:hover { color: var(--deck-accent-soft); border-color: var(--deck-accent); }
+  .deck-nav__btn:not([disabled]):hover {
+    border-color: var(--deck-accent);
+    color: var(--deck-accent-soft);
+    background: color-mix(in srgb, var(--deck-accent) 10%, transparent);
+  }
+  .deck-nav__tick:hover { background: var(--deck-accent-soft); }
+}
+
+/* ---------- 分层进入：PPT 感 ---------- */
+@keyframes deck-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.js .slide__inner > * { opacity: 0; }
+html.js .slide.is-active .slide__inner > * {
+  animation: deck-rise var(--deck-d-enter) var(--deck-ease) both;
+}
+html.js .slide.is-active .slide__inner > *:nth-child(2) { animation-delay: 80ms; }
+html.js .slide.is-active .slide__inner > *:nth-child(3) { animation-delay: 150ms; }
+html.js .slide.is-active .slide__inner > *:nth-child(4) { animation-delay: 220ms; }
+html.js .slide.is-active .slide__inner > *:nth-child(5) { animation-delay: 290ms; }
+html.js .slide.is-active .slide__inner > *:nth-child(n + 6) { animation-delay: 350ms; }
+
+/* 各主题可继续用 data-enter 做首屏额外入场，但在 deck 里交给上面的分层 */
+html.js .slide.is-active [data-enter] {
+  animation: deck-rise var(--deck-d-enter) var(--deck-ease) both;
+}
+
+/* ---------- 手机紧凑：保证一屏一页 ---------- */
+@media (max-width: 30rem) {
+  :root { --deck-nav-h: 88px; }
+  .deck-nav__ticks { max-width: 52vw; }
+}
+@media (max-width: 22.5rem) {
+  :root { --deck-nav-h: 92px; }
+  .deck-nav__btn { width: 36px; height: 36px; }
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js .slide__inner > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .deck-bar__progress i { transition: none !important; }
+}
+
+/* ---------- 页间转场（与根入口共用） ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: deck-vt-out 280ms var(--deck-ease) both; }
+::view-transition-new(root) { animation: deck-vt-in 460ms var(--deck-ease) both; }
+@keyframes deck-vt-out { to { opacity: 0.72; } }
+@keyframes deck-vt-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

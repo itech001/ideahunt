@@ -33,6 +33,11 @@
   --d-ui:200ms;
   --d-enter:600ms;
   --d-scene:720ms;
+
+  /* 映射到通用 deck 外壳消费的 token（--bg/--text/--accent 等已在上方定义） */
+  --rule:var(--line);
+  --rule-strong:var(--line-strong);
+  --surface:var(--card);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -52,15 +57,9 @@ p{text-wrap:pretty}
 strong{color:var(--ink);font-weight:700}
 i,em{font-style:normal}
 
-/* 跳过链接 */
-.skip-link{
-  position:absolute;left:12px;top:-48px;z-index:100;
-  background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;
-  font-size:var(--fs-small);transition:top var(--d-ui) var(--ease-out);
-}
-.skip-link:focus{top:12px;outline:2px solid var(--ink);outline-offset:2px}
+/* 跳过链接：由 ../assets/deck.css 提供 */
 
-/* ---------- 页头 + HUD ---------- */
+/* ---------- 页头 + HUD（旧长页版，deck 模式下不再使用） ---------- */
 .site-header{
   position:sticky;top:0;z-index:50;
   background:rgba(244,246,243,.92);
@@ -377,3 +376,126 @@ html.js .hero__stats [data-enter]:nth-child(3){animation-delay:.64s}
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none !important; }
 }
+
+/* ============================================================
+   deck 模式适配：在 ../assets/deck.css 之上叠加本主题内容组件
+   ============================================================ */
+
+/* 内容区更宽，契合训练手册的阅读节奏 */
+.slide__inner { max-width: 70rem; }
+.slide--cover .slide__inner { max-width: 46rem; }
+
+/* 章节小标签（用于资料/续页） */
+.slide-tag {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  color: var(--accent); font-size: var(--fs-small); letter-spacing: .08em;
+}
+.slide-tag::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+
+/* 封面内的 hero 元素直接作为 .slide__inner 子项，去掉长页额外边距 */
+.slide__inner > .hero__kicker { margin-top: 0; }
+.slide__inner > .hero__actions { margin-bottom: 0; }
+
+/* 结尾页 */
+.slide--closing .slide__inner { max-width: 44rem; }
+.sources__title { font-size: var(--fs-h2); margin-bottom: 18px; }
+.sources li { font-size: var(--fs-body); }
+.closing-links {
+  display: flex; flex-wrap: wrap; gap: 10px 22px;
+  margin: 26px 0 14px;
+}
+.closing__domain {
+  color: var(--accent); font-weight: 800; font-size: var(--fs-h3);
+  min-height: 44px;
+}
+.closing__domain:hover { color: #0E684F; }
+.closing__line { color: var(--ink); font-size: var(--fs-body); margin: 10px 0 6px; }
+.closing__meta { color: var(--muted); font-size: var(--fs-small); margin: 4px 0 0; }
+
+/* ---------- 自我检查（quiz） ---------- */
+.quiz { list-style: none; display: grid; gap: 10px; margin: 0; }
+.quiz__item {
+  display: grid; grid-template-columns: 38px minmax(0,1fr) auto; gap: 4px 12px;
+  align-items: center;
+  padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+.quiz__no {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--accent-soft); color: var(--accent);
+  font-weight: 900; font-size: var(--fs-small); font-variant-numeric: tabular-nums;
+}
+.quiz__item p { margin: 0; color: var(--text); font-size: var(--fs-body); }
+.quiz__scale { color: var(--muted); font-family: var(--font-serif); font-size: var(--fs-small); white-space: nowrap; }
+.quiz__score {
+  margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid var(--line);
+}
+.quiz__score p { margin: 0 0 8px; color: var(--text); font-size: var(--fs-body); }
+.quiz__score p:last-child { margin-bottom: 0; }
+.quiz__score-no {
+  display: inline-block; min-width: 4.5em; margin-right: 8px;
+  color: var(--accent); font-weight: 800; font-size: var(--fs-small);
+}
+
+/* ---------- 21 天计划 ---------- */
+.plan { display: grid; gap: 14px; }
+.plan__block {
+  display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 16px;
+  padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  border-left: 4px solid var(--accent);
+}
+.plan__head { display: flex; flex-direction: column; gap: 4px; }
+.plan__head b { color: var(--accent); font-size: var(--fs-h3); font-weight: 900; }
+.plan__head span { color: var(--muted); font-size: var(--fs-small); letter-spacing: 1px; }
+.plan__list { list-style: none; display: grid; gap: 8px; }
+.plan__list li {
+  position: relative; padding-left: 22px; color: var(--text); font-size: var(--fs-body); line-height: 1.55;
+}
+.plan__list li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2);
+}
+
+/* ---------- deck 模式小屏紧凑（保证一屏一页） ---------- */
+@media (max-width: 30rem) {
+  :root {
+    --fs-h1: clamp(2.1rem, 11vw, 2.7rem);
+    --fs-h2: clamp(1.55rem, 7.2vw, 1.95rem);
+    --fs-h3: clamp(1.15rem, 5.4vw, 1.35rem);
+    --fs-lead: clamp(0.98rem, 4.4vw, 1.1rem);
+    --fs-body: clamp(0.92rem, 4vw, 1.02rem);
+    --fs-small: clamp(0.82rem, 3.6vw, 0.92rem);
+    --lh-body: 1.58;
+  }
+  .slide { --header-h: 42px; --nav-h: 78px; }
+  .slide__inner { gap: 12px; }
+  .slide p { margin-bottom: 0.5em; }
+  .chapter-head { margin-bottom: 10px; gap: 5px; }
+  .chapter-head h2 { line-height: 1.15; margin: 0; }
+  .chapter-head p { margin: 0; }
+  .myths, .practices, .sources4 { gap: 10px; }
+  .myth, .practice, .sources4 li { padding: 11px 13px; gap: 7px; }
+  .myth__truth, .practice__body { padding: 8px 10px; font-size: 0.92em; }
+  .def { gap: 8px; padding: 12px 14px; }
+  .quiz__item { grid-template-columns: 28px minmax(0,1fr); padding: 10px 12px; }
+  .quiz__scale { grid-column: 1 / -1; justify-self: start; padding-left: 40px; }
+  .quiz__item p { font-size: 0.97rem; }
+  .quiz__score { padding: 11px 13px; gap: 8px; }
+  .plan__block { grid-template-columns: 1fr; gap: 10px; padding: 13px; }
+  .plan__head { flex-direction: row; align-items: baseline; gap: 10px; }
+  .plan__list li { font-size: 0.97rem; }
+  .index-row { padding: 9px 10px; gap: 10px; }
+  .index-row__text strong { font-size: 0.98rem; }
+  .sources li { padding: 10px 12px; font-size: 0.9em; }
+  .sources__title { margin-bottom: 8px; }
+  .closing-links { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 22.5rem) {
+  .slide { --header-h: 40px; --nav-h: 74px; }
+}
+

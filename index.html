@@ -77,6 +77,14 @@
       font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);
       letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;
     }
+    .site-header__ideas{
+      display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;
+      border:1px solid var(--line);border-radius:20px;color:var(--muted);
+      font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:1px;
+      transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
+    }
+    .site-header__ideas:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
+    .site-footer__domains{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 
     /* Hero */
     .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
@@ -172,6 +180,9 @@
       .site-header__inner{padding:0 16px}
       .level__arrow{right:16px}
     }
+    @media (max-width:26rem){
+      .site-brand__domain{display:none}
+    }
   </style>
 </head>
 <body>
@@ -182,6 +193,7 @@
         <span class="site-brand__name">引玉</span>
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
+      <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
       <span class="site-count">3 个主题</span>
     </div>
   </header>
@@ -232,7 +244,7 @@
           <a class="level" href="./ai-era-human-skills/" style="--lvl:var(--lvl-signal)" data-enter>
             <span class="level__no">LEVEL 03</span>
             <span class="level__title">AI 时代，人类仍然需要哪些技能？</span>
-            <span class="level__desc">执行变便宜，判断、信任和担责变贵。你点名的 5 项能力，加上补充的 7 项，组成一张 12 项能力 + 1 个元能力的冷色施工图。</span>
+            <span class="level__desc">执行变便宜，判断、信任和担责变贵。12 项能力 + 1 个元能力，按四层结构组成一张冷色施工图。</span>
             <span class="level__tags">
               <span class="level__tag">AI</span>
               <span class="level__tag">技能</span>
@@ -248,7 +260,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="site-footer__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
+      <div class="site-footer__domains">
+        <a class="site-footer__domain" href="https://ideas.ideahunt.top/">ideas.ideahunt.top <span aria-hidden="true">↗</span></a>
+        <a class="site-footer__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
+      </div>
       <p class="site-footer__line">引玉 ideahunt · 一个主题，一个世界。</p>
       <p class="site-footer__meta">© <span data-year>2026</span> 引玉 ideahunt. 主题入口。</p>
     </div>
