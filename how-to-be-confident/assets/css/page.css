@@ -249,6 +249,41 @@ section{padding:72px 0}
 }
 .practice h3{font-size:var(--fs-h3)}
 .practice p{margin-top:6px;font-size:var(--fs-body);color:var(--text)}
+.practice__tag{
+  display:inline-block;margin-left:10px;padding:2px 9px;vertical-align:middle;
+  border:1px solid var(--line-strong);border-radius:20px;
+  color:var(--muted);font-family:var(--font-serif);font-size:.62em;
+  font-weight:400;letter-spacing:.08em;
+}
+
+/* ---------- 三种场景 ---------- */
+.scenes{display:grid;gap:10px}
+.scene{
+  padding:14px 15px 15px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;
+}
+.scene__no{
+  color:var(--accent);font-family:var(--font-serif);
+  font-size:var(--fs-small);font-weight:900;letter-spacing:.1em;
+}
+.scene h3{margin-top:0;font-size:var(--fs-h3);line-height:1.2}
+.scene p{margin-top:6px;color:var(--text);font-size:var(--fs-small);line-height:1.5}
+.scene__what{color:var(--ink)!important;font-weight:700}
+.scene__sign span,.scene__drill span{
+  display:block;margin-bottom:1px;color:var(--accent);
+  font-family:var(--font-serif);font-size:.8em;font-weight:700;letter-spacing:.06em;
+}
+.scene__drill{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+@media (min-width:48rem){
+  .scenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .scene{padding:18px 18px 20px}
+  .scene p{margin-top:9px;line-height:1.62}
+}
+/* 手机：两列 + 第三条通栏，避免一屏放不下 */
+@media (max-width:30rem){
+  .scenes{grid-template-columns:1fr 1fr}
+  .scenes .scene:last-child{grid-column:1 / -1}
+}
 
 /* ---------- 诚实与长期 ---------- */
 .ending{max-width:46em}
