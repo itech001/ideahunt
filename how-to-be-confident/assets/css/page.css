@@ -198,30 +198,6 @@ section{padding:72px 0}
 .myth__truth{margin-top:12px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0}
 .myth__truth span{color:var(--accent);font-weight:800;margin-right:6px}
 
-/* ---------- 自我效能感 ---------- */
-.def{
-  display:grid;gap:6px;padding:22px;border-radius:14px;
-  background:var(--card);border:1px solid var(--line);
-}
-.def__term{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.def__term h3{font-size:var(--fs-h3)}
-.def__en{color:var(--muted);font-size:var(--fs-small);letter-spacing:1px;font-family:var(--font-serif);font-style:italic}
-.def__body{font-size:var(--fs-body);color:var(--text)}
-
-.sources4{list-style:none;display:grid;gap:14px;margin-top:20px}
-.src4{
-  display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 18px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-}
-.src4__no{
-  display:flex;align-items:center;justify-content:center;
-  width:36px;height:36px;border-radius:10px;background:var(--accent-soft);
-  color:var(--accent);font-weight:900;font-size:var(--fs-small);font-variant-numeric:tabular-nums;
-}
-.src4 h4{font-size:var(--fs-body);color:var(--ink)}
-.src4__en{display:block;color:var(--muted);font-weight:400;font-size:var(--fs-small);font-family:var(--font-serif);font-style:italic}
-.src4 p{margin-top:6px;color:var(--text);font-size:var(--fs-small)}
-
 /* ---------- 冒充者现象 ---------- */
 .impostor{max-width:46em}
 .impostor__lead{font-size:var(--fs-lead);color:var(--ink);line-height:1.66}
@@ -372,7 +348,6 @@ html.js .hero__stats [data-enter]:nth-child(3){animation-delay:.64s}
   .hero__stats{grid-column:1 / -1;grid-template-columns:repeat(3,1fr)}
   .impostor__grid{grid-template-columns:1.2fr .8fr;align-items:start}
   .ending__cols{grid-template-columns:1.1fr .9fr;align-items:start}
-  .sources4{grid-template-columns:1fr 1fr}
   .myth{grid-template-columns:auto 1fr;gap:20px}
 }
 @media (min-width:64rem){
@@ -513,10 +488,9 @@ html.js .hero__stats [data-enter]:nth-child(3){animation-delay:.64s}
   .chapter-head { margin-bottom: 10px; gap: 5px; }
   .chapter-head h2 { line-height: 1.15; margin: 0; }
   .chapter-head p { margin: 0; }
-  .myths, .practices, .sources4 { gap: 10px; }
-  .myth, .practice, .sources4 li { padding: 11px 13px; gap: 7px; }
+  .myths, .practices { gap: 10px; }
+  .myth, .practice { padding: 11px 13px; gap: 7px; }
   .myth__truth, .practice__body { padding: 8px 10px; font-size: 0.92em; }
-  .def { gap: 8px; padding: 12px 14px; }
   .quiz__item { grid-template-columns: 28px minmax(0,1fr); padding: 10px 12px; }
   .quiz__scale { grid-column: 1 / -1; justify-self: start; padding-left: 40px; }
   .quiz__item p { font-size: 0.97rem; }
