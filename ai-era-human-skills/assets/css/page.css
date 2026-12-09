@@ -851,50 +851,7 @@ strong {
   line-height: 1.6;
 }
 
-/* 标签已移除：12 项能力并列，不再区分来源 */
-
-.meta-skill {
-  margin-top: 24px;
-  padding: 20px;
-  border: 1px solid var(--signal);
-  border-left: 6px solid var(--signal);
-  background: var(--card);
-}
-
-.meta-skill__label {
-  color: var(--signal-dark);
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-}
-
-.meta-skill h3 {
-  margin: 8px 0;
-  font-size: var(--fs-h3);
-}
-
-.meta-skill p {
-  max-width: 34em;
-  color: var(--ink-soft);
-  font-size: var(--fs-body);
-  line-height: 1.66;
-}
-
-.meta-skill__formula {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  line-height: 1.6;
-}
-
-.meta-skill__formula span {
-  color: var(--signal-dark);
-  font-weight: 700;
-}
+/* 标签已移除：13 项能力并列，不再区分来源 */
 
 /* 能力细目 */
 .skill-notes {
@@ -1053,8 +1010,14 @@ strong {
   color: var(--paper);
 }
 
+/* deck 模式下索引页直接作为整页深色背板 */
+.slide--index {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .index-head {
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .index-head__kicker {
@@ -1083,13 +1046,21 @@ strong {
   border-top: 1px solid rgba(233, 239, 242, 0.24);
 }
 
+.index-group {
+  padding: 14px 0 6px;
+  color: var(--signal-on-dark);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+
 .index-row {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) 24px;
   gap: 10px;
   align-items: center;
-  min-height: 64px;
-  padding: 10px 4px;
+  padding: 8px 4px;
   border-bottom: 1px solid rgba(233, 239, 242, 0.18);
   color: var(--paper);
   transition:
@@ -1133,16 +1104,12 @@ strong {
 }
 
 .index-cta {
-  margin-top: 30px;
-  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
   border-top: 1px solid rgba(233, 239, 242, 0.2);
-}
-
-.index-cta p {
-  max-width: 34em;
-  color: #b7c8d2;
-  font-size: var(--fs-body);
-  line-height: 1.66;
 }
 
 .btn-row {
@@ -1582,10 +1549,6 @@ html.js .hero__stats {
     padding: 15px;
   }
 
-  .meta-skill {
-    padding: 16px;
-  }
-
   .skill-note__drill {
     padding: 12px 13px;
   }
@@ -1606,6 +1569,10 @@ html.js .hero__stats {
 /* 内容区宽度 */
 .slide__inner { max-width: 70rem; }
 .slide--cover .slide__inner { max-width: 52rem; }
+
+/* 长页时代的左侧栏栅格在 deck 里会让标题、正文错位成三列，复位为顺序流 */
+.index-head { display: block; }
+.index-cta { justify-content: flex-start; }
 
 /* 章节小标签 */
 .slide-tag {
@@ -1725,7 +1692,6 @@ html.js .hero__stats {
   .stack { gap: 10px; }
   .layer { padding: 11px 13px; gap: 7px; }
   .layer__head { gap: 8px; }
-  .meta-skill { padding: 11px 13px; }
   .skill { padding: 9px 11px; gap: 8px; }
   .skill-notes { gap: 10px; }
   .skill-note { padding: 11px 13px; gap: 8px; }
@@ -1740,13 +1706,23 @@ html.js .hero__stats {
   .stack .skill { padding: 7px 10px; gap: 7px; }
   .stack .skill h4 { font-size: 1em; margin: 0; }
   .stack .skill p { font-size: 0.88em; margin: 0; line-height: 1.5; }
-  .meta-skill { padding: 10px 12px; gap: 6px; }
-  .meta-skill h3 { margin: 0; }
-  .meta-skill__formula { font-size: 0.92em; padding: 8px 10px; }
-  .index-row { padding: 9px 10px; gap: 10px; }
   .start-card { padding: 13px; }
   .start-card__arrow { font-size: 1.3rem; }
   .closing-links { flex-direction: column; gap: 6px; }
+
+  /* 索引页与小屏起点网格 */
+  .index-head { margin-bottom: 12px; }
+  .index-group { padding: 10px 0 3px; }
+  .index-row { grid-template-columns: 30px minmax(0, 1fr) 18px; gap: 8px; padding: 7px 2px; }
+  .index-row__text strong { font-size: 1rem; }
+  .index-row__text small { margin-top: 0; font-size: 0.78rem; }
+  .index-cta { margin-top: 16px; padding-top: 14px; }
+  .start-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .start-card { grid-template-columns: 1fr; gap: 3px; }
+  .start-card__pain { font-size: 0.88em; }
+  .start-card__skill { font-size: 0.82em; }
+  .start-card__why { font-size: 0.8em; margin-top: 4px; }
+  .start-card__arrow { display: none; }
 }
 @media (max-width: 22.5rem) {
   .slide { --header-h: 40px; --nav-h: 74px; }
