@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>引玉 ideahunt · 主题入口 | 一个主题，一个世界</title>
-  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能、睡眠、关系。">
+  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能、睡眠、关系、演讲、领导力。">
   <link rel="canonical" href="https://www.ideahunt.top/">
   <meta name="theme-color" content="#141519">
   <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="引玉 ideahunt">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="引玉 ideahunt · 主题入口">
-  <meta property="og:description" content="选一关，开始读。每个人生问题，都值得一个慢慢读的主题页。">
+  <meta property="og:description" content="每个人生问题，都值得一个慢慢读的主题页。7 个主题，7 个可以独立打开的世界。">
   <meta property="og:url" content="https://www.ideahunt.top/">
   <meta name="twitter:card" content="summary">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -23,6 +23,7 @@
       --ink:#ECE9E2; --muted:#9C978B;
       --lvl-gold:#D9A441; --lvl-teal:#3CA98B; --lvl-signal:#F04A12;
       --lvl-night:#9A8DE6; --lvl-vermilion:#C2452E;
+      --lvl-stage:#D9A24A; --lvl-pine:#5AA385;
       --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
       --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",ui-monospace,monospace;
       --fs-h1:clamp(2.75rem, 11vw, 5rem);
@@ -59,6 +60,11 @@
     }
     .skip-link:focus{transform:none;outline-color:var(--lvl-signal)}
     #main:focus{outline:none}
+    /* 仅供读屏与 SEO 的隐藏标题 */
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+    }
 
     /* 页头 */
     .site-header{
@@ -88,10 +94,7 @@
     .site-footer__domains{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 
     /* 关卡选择 */
-    .levels{padding:56px 0 72px}
-    .levels-head{margin-bottom:28px}
-    .levels-head h1{font-size:var(--fs-h2)}
-    .levels-head p{margin-top:10px;color:var(--muted);font-size:var(--fs-body)}
+    .levels{padding:48px 0 72px}
     .levels-grid{display:grid;gap:16px}
     .level{
       position:relative;display:block;padding:24px 22px 22px;
@@ -143,6 +146,8 @@
     html.js .levels-grid [data-enter]:nth-child(3){animation-delay:.52s}
     html.js .levels-grid [data-enter]:nth-child(4){animation-delay:.62s}
     html.js .levels-grid [data-enter]:nth-child(5){animation-delay:.72s}
+    html.js .levels-grid [data-enter]:nth-child(6){animation-delay:.82s}
+    html.js .levels-grid [data-enter]:nth-child(7){animation-delay:.92s}
     @keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
     /* 页间转场（与主题页共用） */
@@ -183,17 +188,14 @@
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
       <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
-      <span class="site-count">5 个主题</span>
+      <span class="site-count">7 个主题</span>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="levels" aria-labelledby="levels-title">
       <div class="wrap">
-        <header class="levels-head">
-          <h1 id="levels-title" data-enter>选择关卡</h1>
-          <p data-enter>每个主题独立成篇，手机上慢慢读。点击进入。</p>
-        </header>
+        <h1 class="sr-only" id="levels-title">引玉 ideahunt · 主题入口</h1>
         <div class="levels-grid">
           <a class="level" href="./warren-buffett/" style="--lvl:var(--lvl-gold)" data-enter>
             <span class="level__no">LEVEL 01</span>
@@ -250,8 +252,30 @@
             </span>
             <span class="level__arrow" aria-hidden="true">→</span>
           </a>
+          <a class="level" href="./how-to-speak/" style="--lvl:var(--lvl-stage)" data-enter>
+            <span class="level__no">LEVEL 06</span>
+            <span class="level__title">演讲：让一个想法，真的发生</span>
+            <span class="level__desc">演讲不是表演，也不是口才比赛，而是一段被设计过的注意力。拆掉天赋与表演的误解，用「五拍」结构、六个练习和一张 T-7 准备清单，把想法讲到别人愿意行动。</span>
+            <span class="level__tags">
+              <span class="level__tag">表达</span>
+              <span class="level__tag">演讲</span>
+              <span class="level__tag">职场</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="level" href="./leadership/" style="--lvl:var(--lvl-pine)" data-enter>
+            <span class="level__no">LEVEL 07</span>
+            <span class="level__title">领导力：让人愿意跟，而不是不得不听</span>
+            <span class="level__desc">领导力不是头衔与气场，而是三件每天都能发生的事：定方向、建信任、长本事。用责任阶梯、情境矩阵、六个练习和一张 30 天计划，把领导力变成日程。</span>
+            <span class="level__tags">
+              <span class="level__tag">管理</span>
+              <span class="level__tag">领导力</span>
+              <span class="level__tag">职场</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-        <p class="levels-more" data-enter>更多主题 · 正在路上</p>
+        <p class="levels-more" data-enter>7 个主题 · 更多在路上</p>
       </div>
     </section>
   </main>
