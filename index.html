@@ -74,38 +74,40 @@
       border-bottom:1px solid var(--line);
     }
     .site-header__inner{
-      display:flex;align-items:center;justify-content:space-between;
+      display:flex;align-items:center;gap:12px;
       height:60px;max-width:1080px;margin:0 auto;padding:0 20px;
     }
-    .site-brand{display:flex;align-items:baseline;gap:8px;min-height:48px;color:var(--ink)}
-    .site-brand__name{font-weight:800;font-size:19px;letter-spacing:1px}
-    .site-brand__domain{color:var(--muted);font-size:var(--fs-small)}
+    .site-brand{display:flex;align-items:center;gap:9px;min-height:48px;color:var(--ink)}
+    .site-brand__mark{width:8px;height:8px;background:var(--lvl-signal);border-radius:1px;transform:rotate(45deg);flex:0 0 auto}
+    .site-brand__name{font-weight:800;font-size:19px;letter-spacing:2px}
+    .site-brand__domain{color:var(--muted);font-family:var(--font-mono);font-size:13px;letter-spacing:.02em}
+    .site-header__rule{width:1px;height:16px;background:var(--line);flex:0 0 auto}
     .site-count{
       font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);
-      letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;
+      letter-spacing:1px;
     }
     .site-header__ideas{
-      display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;
-      border:1px solid var(--line);border-radius:20px;color:var(--muted);
-      font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:1px;
-      transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
+      display:inline-flex;align-items:center;gap:4px;min-height:38px;
+      color:var(--muted);font-family:var(--font-mono);
+      font-size:15px;letter-spacing:.04em;
+      transition:color var(--d-ui) var(--ease-out);
     }
-    .site-header__ideas:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
-    .site-header__actions{display:flex;align-items:center;gap:10px}
+    .site-header__ideas:hover{color:var(--lvl-signal)}
+    .site-header__actions{display:flex;align-items:center;gap:12px;margin-left:auto}
     .site-header__share{
-      display:none;align-items:center;gap:5px;min-height:38px;padding:0 12px;
-      border:1px solid var(--line);border-radius:20px;background:transparent;
-      color:var(--muted);font-size:var(--fs-small);font-weight:700;letter-spacing:1px;
-      cursor:pointer;-webkit-tap-highlight-color:transparent;
-      transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
+      display:none;align-items:center;justify-content:center;
+      width:34px;height:34px;padding:0;
+      border:1px solid var(--line);border-radius:50%;background:transparent;
+      color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;
+      transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out),transform 100ms var(--ease-out);
     }
     html.js .site-header__share{display:inline-flex}
     .site-header__share svg{
-      width:14px;height:14px;stroke:currentColor;stroke-width:2;
+      width:15px;height:15px;stroke:currentColor;stroke-width:1.8;
       stroke-linecap:round;stroke-linejoin:round;fill:none;
     }
     .site-header__share:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
-    .site-header__share:active{transform:scale(.94)}
+    .site-header__share:active{transform:scale(.9)}
     .share-toast{
       position:fixed;top:74px;left:50%;z-index:100;
       max-width:min(88vw,26rem);padding:10px 18px;border-radius:8px;
@@ -194,8 +196,9 @@
       ::view-transition-old(root),::view-transition-new(root){animation:none !important}
     }
     @media (max-width:30rem){
-      /* 手机上给分享按钮腾位：ideas 链接收起（与主题页一致） */
+      /* 手机上给分享按钮腾位：ideas 链接与分隔线收起（与主题页一致） */
       .site-header__ideas{display:none}
+      .site-header__rule{display:none}
     }
     @media (max-width:380px){
       .wrap{padding:0 16px}
@@ -212,15 +215,17 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-brand" href="https://www.ideahunt.top/" aria-label="引玉 ideahunt 主站">
+        <span class="site-brand__mark" aria-hidden="true"></span>
         <span class="site-brand__name">引玉</span>
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
+      <span class="site-header__rule" aria-hidden="true"></span>
+      <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
       <div class="site-header__actions">
-        <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
-        <button class="site-header__share" type="button" data-share aria-label="分享本页">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>分享
-        </button>
         <span class="site-count">8 个主题</span>
+        <button class="site-header__share" type="button" data-share aria-label="分享本页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -299,7 +304,7 @@
           <a class="level" href="./leadership/" style="--lvl:var(--lvl-pine)" data-enter>
             <span class="level__no">LEVEL 07</span>
             <span class="level__title">领导力：让人愿意跟，而不是不得不听</span>
-            <span class="level__desc">领导力不是头衔与气场，而是三件每天都能发生的事：定方向、建信任、长本事。用责任阶梯、情境矩阵、六个练习和一张 30 天计划，把领导力变成日程。</span>
+            <span class="level__desc">领导力不是头衔与气场，而是三件每天都能发生的事：定方向、建信任、长本事。用信任方程、情境矩阵、一对一 / SBI / GROW 对话工具箱、六个练习和一张 30 天计划，把领导力变成日程。</span>
             <span class="level__tags">
               <span class="level__tag">管理</span>
               <span class="level__tag">领导力</span>

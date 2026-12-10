@@ -88,7 +88,9 @@ a { color: var(--deck-accent); text-decoration: none; }
 }
 .skip-link:focus { top: 12px; color: var(--deck-bg); }
 
-/* ---------- 页头：演示信息条 ---------- */
+/* ---------- 页头：专业信息条 ----------
+   结构：品牌 · 分隔线 · ideas  ……  章节 + 页码 · 分享
+   品牌方标取主题强调色；页码等宽字体；分享为图标圆钮。 */
 .deck-bar {
   position: fixed;
   inset: 0 0 auto;
@@ -102,7 +104,7 @@ a { color: var(--deck-accent); text-decoration: none; }
 .deck-bar__inner {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   max-width: var(--deck-max);
   height: var(--deck-header-h);
@@ -111,59 +113,106 @@ a { color: var(--deck-accent); text-decoration: none; }
   padding-top: env(safe-area-inset-top);
 }
 
+/* 品牌：方标 + 名称 + 等宽域名 */
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 9px;
   min-height: 40px;
   color: var(--deck-text);
   flex: 0 0 auto;
-  font-weight: 700;
+}
+.brand__mark {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  background: var(--deck-accent);
+  border-radius: 1px;
+  transform: rotate(45deg);
 }
 .brand__name {
   font-family: var(--deck-font-serif);
-  font-size: 1.1rem;
-  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .brand__domain {
   color: var(--deck-muted);
-  font-size: 0.8rem;
+  font-family: var(--deck-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
+/* 细分隔线 */
+.deck-bar__rule {
+  width: 1px;
+  height: 16px;
+  flex: 0 0 auto;
+  background: var(--deck-rule-strong);
+}
+
+/* ideas：安静的等宽文字链接 */
 .deck-bar__ideas {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--deck-rule-strong);
-  border-radius: 999px;
   color: var(--deck-muted);
+  font-family: var(--deck-font-mono);
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   flex: 0 0 auto;
-  transition: color var(--deck-d-ui) var(--deck-ease), border-color var(--deck-d-ui) var(--deck-ease), transform 100ms var(--deck-ease-arcade);
+  transition: color var(--deck-d-ui) var(--deck-ease);
 }
 .deck-bar__ideas span { font-size: 0.7rem; }
-.deck-bar__ideas:active { transform: scale(0.94); }
 
-/* 分享按钮：无 JS 时隐藏（无行为即不出现） */
+/* 右侧信息组：章节 + 页码 */
+.deck-bar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 0;
+}
+.deck-bar__chapter {
+  margin: 0;
+  color: var(--deck-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck-bar__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--deck-rule-strong);
+  color: var(--deck-muted);
+  font-family: var(--deck-font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.deck-bar__count b { color: var(--deck-accent); font-weight: 700; }
+.deck-bar__count i { font-style: normal; }
+
+/* 分享：图标圆钮（无 JS 时隐藏，无行为即不出现） */
 .deck-bar__share {
   display: none;
   align-items: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 0 11px;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: 1px solid var(--deck-rule-strong);
-  border-radius: 999px;
+  border-radius: 50%;
   background: transparent;
   color: var(--deck-muted);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
   cursor: pointer;
   flex: 0 0 auto;
   -webkit-tap-highlight-color: transparent;
@@ -174,15 +223,15 @@ a { color: var(--deck-accent); text-decoration: none; }
 }
 html.js .deck-bar__share { display: inline-flex; }
 .deck-bar__share svg {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
 }
-.deck-bar__share:active { transform: scale(0.94); }
+.deck-bar__share:active { transform: scale(0.9); }
 
 /* 复制成功提示（分享兜底） */
 .share-toast {
@@ -208,39 +257,6 @@ html.js .deck-bar__share { display: inline-flex; }
   transform: translate(-50%, 0);
 }
 
-.deck-bar__chapter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 0 auto;
-  color: var(--deck-muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.deck-bar__chapter::before {
-  content: "";
-  width: 5px; height: 5px;
-  flex: 0 0 auto;
-  background: var(--deck-accent);
-  transform: rotate(45deg);
-}
-
-.deck-bar__count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  margin: 0;
-  color: var(--deck-muted);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  flex: 0 0 auto;
-}
-.deck-bar__count b { color: var(--deck-accent); font-weight: 700; }
-.deck-bar__count i { font-style: normal; }
-
 .deck-bar__progress {
   position: absolute;
   left: 0; right: 0; bottom: -1px;
@@ -258,10 +274,12 @@ html.js .deck-bar__share { display: inline-flex; }
 
 @media (max-width: 30rem) {
   .brand__domain { display: none; }
+  .deck-bar__rule { display: none; }
   .deck-bar__ideas { display: none; }
 }
 @media (max-width: 22.5rem) {
   .deck-bar__chapter { display: none; }
+  .deck-bar__count { border-left: 0; padding-left: 0; }
 }
 
 /* ---------- 演示框架 ---------- */
@@ -389,7 +407,7 @@ html.js .deck-bar__share { display: inline-flex; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .deck-bar__ideas:hover { color: var(--deck-accent-soft); border-color: var(--deck-accent); }
+  .deck-bar__ideas:hover { color: var(--deck-accent-soft); }
   .deck-bar__share:hover { color: var(--deck-accent-soft); border-color: var(--deck-accent); }
   .deck-nav__btn:not([disabled]):hover {
     border-color: var(--deck-accent);
