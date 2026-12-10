@@ -149,6 +149,65 @@ a { color: var(--deck-accent); text-decoration: none; }
 .deck-bar__ideas span { font-size: 0.7rem; }
 .deck-bar__ideas:active { transform: scale(0.94); }
 
+/* 分享按钮：无 JS 时隐藏（无行为即不出现） */
+.deck-bar__share {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--deck-rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--deck-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  flex: 0 0 auto;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--deck-d-ui) var(--deck-ease),
+    border-color var(--deck-d-ui) var(--deck-ease),
+    transform 100ms var(--deck-ease-arcade);
+}
+html.js .deck-bar__share { display: inline-flex; }
+.deck-bar__share svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.deck-bar__share:active { transform: scale(0.94); }
+
+/* 复制成功提示（分享兜底） */
+.share-toast {
+  position: fixed;
+  top: calc(var(--deck-header-h) + env(safe-area-inset-top) + 14px);
+  left: 50%;
+  z-index: 1100;
+  max-width: min(88vw, 26rem);
+  padding: 10px 18px;
+  border-radius: 2px;
+  background: var(--deck-accent);
+  color: var(--deck-bg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition: opacity 240ms var(--deck-ease), transform 240ms var(--deck-ease);
+}
+.share-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .deck-bar__chapter {
   display: inline-flex;
   align-items: center;
@@ -331,6 +390,7 @@ a { color: var(--deck-accent); text-decoration: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .deck-bar__ideas:hover { color: var(--deck-accent-soft); border-color: var(--deck-accent); }
+  .deck-bar__share:hover { color: var(--deck-accent-soft); border-color: var(--deck-accent); }
   .deck-nav__btn:not([disabled]):hover {
     border-color: var(--deck-accent);
     color: var(--deck-accent-soft);

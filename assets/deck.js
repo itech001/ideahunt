@@ -1,7 +1,8 @@
 /* 引玉 ideahunt · 通用全屏翻页 deck 控制器
    来自 warren-buffett 的验证实现，主题无关。
    功能：横向 scroll-snap、键盘/滚轮/触屏、底部刻度跳转、深链 #id、
-        非当前页 inert、进度条、年份、触感反馈与刻度弹跳。 */
+        非当前页 inert、进度条、年份、触感反馈与刻度弹跳、
+        页头分享按钮（系统分享面板 / 复制链接兜底）。 */
 (function () {
   'use strict';
 
@@ -19,6 +20,75 @@
     if (reduceMotion) return;
     if (typeof navigator === 'undefined' || !('vibrate' in navigator)) return;
     try { navigator.vibrate(ms || 12); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- 分享：转发到微信等群聊 ----------
+  // 优先唤起系统分享面板（可直达微信 / QQ），不可用（如微信内置浏览器、桌面）则复制链接并提示。
+  function shareUrl() {
+    var canonical = document.querySelector('link[rel="canonical"]');
+    return canonical ? canonical.href : window.location.origin + window.location.pathname;
+  }
+
+  var shareToastTimer = 0;
+  function shareToast(message) {
+    var el = document.querySelector('.share-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'share-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('is-on');
+    window.clearTimeout(shareToastTimer);
+    shareToastTimer = window.setTimeout(function () { el.classList.remove('is-on'); }, 2600);
+  }
+
+  // 剪贴板 API 失败时（旧微信 WebView 等）退回 execCommand
+  function legacyCopy(text) {
+    try {
+      var helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0';
+      document.body.appendChild(helper);
+      helper.select();
+      var ok = document.execCommand('copy');
+      helper.remove();
+      return ok;
+    } catch (error) { return false; }
+  }
+
+  function copyShareLink(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function notifyCopied(ok) {
+    shareToast(ok ? '链接已复制，粘贴到微信即可分享' : '复制失败，请手动复制地址栏链接');
+  }
+
+  var shareButtons = document.querySelectorAll('[data-share]');
+  for (var b = 0; b < shareButtons.length; b++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var url = shareUrl();
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: url }).catch(function (error) {
+            if (error && error.name === 'AbortError') return; // 用户取消，不算失败
+            copyShareLink(url).then(notifyCopied);
+          });
+          return;
+        }
+        copyShareLink(url).then(notifyCopied);
+      });
+    })(shareButtons[b]);
   }
 
   var scroller = document.querySelector('[data-deck-slides]');

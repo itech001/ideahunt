@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>引玉 ideahunt · 主题入口 | 一个主题，一个世界</title>
-  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能、睡眠、关系、演讲、领导力。">
+  <meta name="description" content="引玉 ideahunt 的主题网页入口。每个主题都是一个可以独立打开、手机上慢慢读的长页面。当前已上线：沃伦·巴菲特的一生、如何自信、AI 时代人类仍然需要哪些技能、睡眠、关系、演讲、领导力、价值投资。">
   <link rel="canonical" href="https://www.ideahunt.top/">
   <meta name="theme-color" content="#141519">
   <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="引玉 ideahunt">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="引玉 ideahunt · 主题入口">
-  <meta property="og:description" content="每个人生问题，都值得一个慢慢读的主题页。7 个主题，7 个可以独立打开的世界。">
+  <meta property="og:description" content="每个人生问题，都值得一个慢慢读的主题页。8 个主题，8 个可以独立打开的世界。">
   <meta property="og:url" content="https://www.ideahunt.top/">
   <meta name="twitter:card" content="summary">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -23,7 +23,7 @@
       --ink:#ECE9E2; --muted:#9C978B;
       --lvl-gold:#D9A441; --lvl-teal:#3CA98B; --lvl-signal:#F04A12;
       --lvl-night:#9A8DE6; --lvl-vermilion:#C2452E;
-      --lvl-stage:#D9A24A; --lvl-pine:#5AA385;
+      --lvl-stage:#D9A24A; --lvl-pine:#5AA385; --lvl-slate:#7E9AB8;
       --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
       --font-mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",ui-monospace,monospace;
       --fs-h1:clamp(2.75rem, 11vw, 5rem);
@@ -91,6 +91,29 @@
       transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
     }
     .site-header__ideas:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
+    .site-header__actions{display:flex;align-items:center;gap:10px}
+    .site-header__share{
+      display:none;align-items:center;gap:5px;min-height:38px;padding:0 12px;
+      border:1px solid var(--line);border-radius:20px;background:transparent;
+      color:var(--muted);font-size:var(--fs-small);font-weight:700;letter-spacing:1px;
+      cursor:pointer;-webkit-tap-highlight-color:transparent;
+      transition:color var(--d-ui) var(--ease-out),border-color var(--d-ui) var(--ease-out);
+    }
+    html.js .site-header__share{display:inline-flex}
+    .site-header__share svg{
+      width:14px;height:14px;stroke:currentColor;stroke-width:2;
+      stroke-linecap:round;stroke-linejoin:round;fill:none;
+    }
+    .site-header__share:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
+    .site-header__share:active{transform:scale(.94)}
+    .share-toast{
+      position:fixed;top:74px;left:50%;z-index:100;
+      max-width:min(88vw,26rem);padding:10px 18px;border-radius:8px;
+      background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:700;text-align:center;
+      opacity:0;transform:translate(-50%,-8px);pointer-events:none;
+      transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out);
+    }
+    .share-toast.is-on{opacity:1;transform:translate(-50%,0)}
     .site-footer__domains{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 
     /* 关卡选择 */
@@ -148,6 +171,7 @@
     html.js .levels-grid [data-enter]:nth-child(5){animation-delay:.72s}
     html.js .levels-grid [data-enter]:nth-child(6){animation-delay:.82s}
     html.js .levels-grid [data-enter]:nth-child(7){animation-delay:.92s}
+    html.js .levels-grid [data-enter]:nth-child(8){animation-delay:1.02s}
     @keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
     /* 页间转场（与主题页共用） */
@@ -169,6 +193,10 @@
       html.js [data-enter]{opacity:1 !important;transform:none !important;animation:none !important}
       ::view-transition-old(root),::view-transition-new(root){animation:none !important}
     }
+    @media (max-width:30rem){
+      /* 手机上给分享按钮腾位：ideas 链接收起（与主题页一致） */
+      .site-header__ideas{display:none}
+    }
     @media (max-width:380px){
       .wrap{padding:0 16px}
       .site-header__inner{padding:0 16px}
@@ -187,8 +215,13 @@
         <span class="site-brand__name">引玉</span>
         <span class="site-brand__domain">ideahunt.top</span>
       </a>
-      <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
-      <span class="site-count">7 个主题</span>
+      <div class="site-header__actions">
+        <a class="site-header__ideas" href="https://ideas.ideahunt.top/">ideas <span aria-hidden="true">↗</span></a>
+        <button class="site-header__share" type="button" data-share aria-label="分享本页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>分享
+        </button>
+        <span class="site-count">8 个主题</span>
+      </div>
     </div>
   </header>
 
@@ -274,8 +307,19 @@
             </span>
             <span class="level__arrow" aria-hidden="true">→</span>
           </a>
+          <a class="level" href="./value-investing/" style="--lvl:var(--lvl-slate)" data-enter>
+            <span class="level__no">LEVEL 08</span>
+            <span class="level__title">价值投资：用七毛钱，买一块钱</span>
+            <span class="level__desc">买股票就是买公司。看懂格雷厄姆的市场先生与安全边际，拆掉三个误解，用四根支柱、六个练习和一张买入前清单，把「跟着感觉赌」换成「有纪律地出价」。</span>
+            <span class="level__tags">
+              <span class="level__tag">投资</span>
+              <span class="level__tag">理财</span>
+              <span class="level__tag">思维</span>
+            </span>
+            <span class="level__arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-        <p class="levels-more" data-enter>7 个主题 · 更多在路上</p>
+        <p class="levels-more" data-enter>8 个主题 · 更多在路上</p>
       </div>
     </section>
   </main>
@@ -296,6 +340,62 @@
       var nodes = document.querySelectorAll('[data-year]');
       var y = String(new Date().getFullYear());
       for (var i = 0; i < nodes.length; i++) nodes[i].textContent = y;
+
+      // 分享：优先唤起系统分享面板（可直达微信等），不可用则复制链接并提示
+      var toastTimer = 0;
+      function toast(msg) {
+        var el = document.querySelector('.share-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.className = 'share-toast';
+          el.setAttribute('role', 'status');
+          el.setAttribute('aria-live', 'polite');
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2600);
+      }
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (e) { return false; }
+      }
+      function copyLink(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(url).then(
+            function () { return true; },
+            function () { return legacyCopy(url); }
+          );
+        }
+        return Promise.resolve(legacyCopy(url));
+      }
+      function notify(ok) {
+        toast(ok ? '链接已复制，粘贴到微信即可分享' : '复制失败，请手动复制地址栏链接');
+      }
+      function sharePage() {
+        var c = document.querySelector('link[rel="canonical"]');
+        var url = c ? c.href : location.origin + location.pathname;
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: url }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyLink(url).then(notify);
+          });
+          return;
+        }
+        copyLink(url).then(notify);
+      }
+      var btn = document.querySelector('[data-share]');
+      if (btn) btn.addEventListener('click', sharePage);
     })();
   </script>
 </body>
