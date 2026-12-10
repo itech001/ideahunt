@@ -87,23 +87,10 @@
     .site-header__ideas:hover{color:var(--lvl-signal);border-color:var(--lvl-signal)}
     .site-footer__domains{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 
-    /* Hero */
-    .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
-    .hero__kicker{
-      font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);
-      letter-spacing:3px;text-transform:uppercase;
-    }
-    .hero__title{font-size:var(--fs-h1);margin:14px 0 6px;letter-spacing:-.5px}
-    .hero__en{font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);letter-spacing:4px;text-transform:uppercase}
-    .hero__lead{max-width:34em;margin-top:22px;color:#C9C5BB;font-size:var(--fs-body)}
-    .hero__stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
-    .hero__stats span{font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);letter-spacing:1px}
-    .hero__stats b{display:block;font-size:var(--fs-h2);color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums}
-
     /* 关卡选择 */
     .levels{padding:56px 0 72px}
     .levels-head{margin-bottom:28px}
-    .levels-head h2{font-size:var(--fs-h2)}
+    .levels-head h1{font-size:var(--fs-h2)}
     .levels-head p{margin-top:10px;color:var(--muted);font-size:var(--fs-body)}
     .levels-grid{display:grid;gap:16px}
     .level{
@@ -166,7 +153,6 @@
     @keyframes vt-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
     @media (min-width:48rem){
-      .hero{padding:96px 0 64px}
       .levels-grid{grid-template-columns:1fr 1fr}
       .level{padding:28px 26px}
     }
@@ -202,23 +188,10 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero">
-      <div class="wrap">
-        <p class="hero__kicker" data-enter>IDEAHUNT · 主题入口</p>
-        <h1 class="hero__title" data-enter>引玉 ideahunt</h1>
-        <p class="hero__en" data-enter>One topic, one world</p>
-        <p class="hero__lead" data-enter>这里是主题网页的入口。每一个主题，都是一个可以独立打开、慢慢读的长页面——从一个人生教训，到一种被误解的能力。选一关，开始读。</p>
-        <div class="hero__stats">
-          <span data-enter><b>5</b>个主题 · 已上线</span>
-          <span data-enter><b>5</b>个世界 · 独立成篇</span>
-        </div>
-      </div>
-    </section>
-
     <section class="levels" aria-labelledby="levels-title">
       <div class="wrap">
         <header class="levels-head">
-          <h2 id="levels-title" data-enter>选择关卡</h2>
+          <h1 id="levels-title" data-enter>选择关卡</h1>
           <p data-enter>每个主题独立成篇，手机上慢慢读。点击进入。</p>
         </header>
         <div class="levels-grid">
