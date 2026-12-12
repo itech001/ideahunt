@@ -26,8 +26,8 @@
 ## 页头页脚
 
 - header href：`https://www.ideahunt.top/`
-- ideas href：`https://ideas.ideahunt.top/`
-- footer：同时显示 `ideas.ideahunt.top` 与 `www.ideahunt.top`
+- ideas href：`https://life100.ideahunt.top/`
+- footer：同时显示 `life100.ideahunt.top` 与 `www.ideahunt.top`
 
 ## QA
 

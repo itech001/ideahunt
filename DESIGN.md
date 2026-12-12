@@ -40,16 +40,83 @@
 
 ## 页头页脚
 
-- header href：`https://www.ideahunt.top/`（品牌字标）
-- footer href：`https://www.ideahunt.top/`
-- 页脚显示文字：`www.ideahunt.top`
-- 链接检查结果：页头 1 个、页脚 1 个，共 2 个主站链接；390px 实测两者命中区均 48px 高；页脚显示 `www.ideahunt.top`。
+- 与主题页同一套标准版，结构与尺寸见本文件末「全站页头 / 页脚规范」；首页不加载 `assets/deck.css`（保持单文件内联），样式照抄标准段并映射首页 token（`--rule-strong` / `--font-serif` / `--head-h` / `--foot-h`，强调色用 `--lvl-signal`）。
+- 页头：星标 + 引玉 ideahunt ｜ `www.ideahunt.top ↗` ｜ `life100.ideahunt.top ↗` ｜ 分享给朋友；sticky 吸顶，底边 2px 进度线按整页滚动比例推进；≤48rem 域名折叠为 `www` / `life100`，≤30rem 收起分隔线与分享文字，≤22.5rem 只留品牌 + 32×32 分享钮。
+- 页脚：固定贴底三栏，左「引玉 ideahunt / 一个主题，一个世界」｜中「18 个主题 · 更多在路上」｜右「© 2026 引玉 ideahunt / 版权保留」；首页没有翻页，中栏用统计文案替代刻度控件；≤48rem 只留中栏。
+- 遮挡：`body` 预留 `padding-bottom: calc(var(--foot-h) + safe-area)`，滚到底时最后一张卡片在页脚上方。
+- 链接：页头 3 个（品牌、www、life100）+ 分享按钮；页脚无外链。
 
 ## QA
 
 - **320 / 390 / 768 / 1440 截图**：已用 Chromium 159（Playwright，`/tmp/root-*.png`）在 320×720、390×844、768×1024、1440×900 四档截全页。三张卡片在 320/390 单列、768 两列（第三张换行）、1440 三列；四档 `scrollWidth == innerWidth`，无横向溢出。
-- **实测**：390px 页头品牌链接 153×48、页脚域名链接 248×48；三张卡片标题 21.45px；页头计数显示「3 个主题」，首屏统计「3 个主题 · 已上线 / 3 个世界 · 独立成篇」；第三张卡无溢出，320px 下长标题 2 行。
+- **实测**：页头 62/52/46/40、页脚 68/58/54/50（四档）；品牌左缘与卡片左缘同线（1440 200px / 390 20px / 320 16px），动作组右缘与正文右缘同线；进度线滚动从 0 到 100%；页脚中栏显示「18 个主题 · 更多在路上」；三张卡片标题 21.45px；首屏统计「3 个主题 · 已上线 / 3 个世界 · 独立成篇」；第三张卡无溢出，320px 下长标题 2 行。
 - **JS 关闭**：`html.no-js` 下所有 `[data-enter]` opacity 1；三张卡片、页头页脚与主站链接均可见；3 个关卡入口无空白。
 - **reduced-motion**：入场动画关闭，卡片与统计直接显示；View Transition 关闭。
-- **键盘 / 对比度**：第一个 Tab 命中「跳到正文」跳过链接，焦点环 2px；所有关卡卡与主站链接可 Tab 到达，无 <48px 命中区；主站链接对比度 14.82:1，页脚域名 14.70:1。
+- **键盘 / 对比度**：第一个 Tab 命中「跳到正文」跳过链接，焦点环 2px；所有关卡卡与主站链接可 Tab 到达，无 <48px 命中区；主站链接对比度 14.82:1。
 - **已知取舍**：入口页 favicon 用内联 SVG，不引入根级 `assets/`；无人物照片、无伪造素材；第三张卡片在 768px 单占一行，属两列布局的自然结果，1440px 才成三列。
+
+## 全站页头 / 页脚规范（2026-12 起）
+
+基准实现：`meaning/index.html`。样式真源在共享的 `assets/deck.css` 末尾（`.deck-bar--std` / `.deck-nav--std` 段）：所有主题页（18 个既有页 + 以后新页）只替换结构、加 `--std` 标记，颜色一律走主题 token，不在各页 `page.css` 里重复写尺寸。
+
+### 页头 `deck-bar`
+
+```html
+<header class="deck-bar deck-bar--std">
+  <div class="deck-bar__inner">
+    <a class="brand" href="https://www.ideahunt.top/" aria-label="返回引玉 ideahunt 主站">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 2.5v19M2.5 12h19"/><path d="M12 6.6l1.5 3.9 3.9 1.5-3.9 1.5L12 17.4l-1.5-3.9L6.6 12l3.9-1.5z"/></svg>
+      </span>
+      <span class="brand__wordmark"><span class="brand__name">引玉 ideahunt</span></span>
+    </a>
+    <div class="deck-bar__actions">
+      <span class="deck-bar__sep" aria-hidden="true">｜</span>
+      <a class="deck-bar__link" href="https://www.ideahunt.top/" aria-label="打开 www.ideahunt.top"><span>www<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+      <span class="deck-bar__sep" aria-hidden="true">｜</span>
+      <a class="deck-bar__link" href="https://life100.ideahunt.top/" aria-label="打开 life100.ideahunt.top"><span>life100<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+      <span class="deck-bar__sep" aria-hidden="true">｜</span>
+      <button class="deck-bar__share" type="button" data-share aria-label="分享给朋友">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>
+        <span class="deck-bar__share-text">分享给朋友</span>
+      </button>
+    </div>
+  </div>
+  <div class="deck-bar__progress" aria-hidden="true"><i data-deck-bar></i></div>
+</header>
+```
+
+- **结构**：`星形罗盘标志 + 宋体「引玉 ideahunt」` ｜ 分隔线 ｜ `www.ideahunt.top ↗` ｜ 分隔线 ｜ `life100.ideahunt.top ↗` ｜ 分隔线 ｜ `分享给朋友`。右侧动作组整体靠右（`margin-left:auto`）。
+- **尺寸**：页头高 62px（`≤48rem` 52px、`≤30rem` 46px、`≤22.5rem` 40px）；标志 26×26（描边星形，线宽 1.15）；字标高 1.02rem / 700 / `letter-spacing .08em`；动作组 `gap:6px`；链接与分享按钮统一 `height:32px; padding:0 .75em; border:1px solid var(--rule-strong); border-radius:4px;`（方形，禁止圆形/胶囊）；分享图标 14px。
+- **字体与色**：品牌用 `--font-serif` + `--ink`；按钮文字用 `--font-mono` / `.74rem` / `letter-spacing .04em` / `--jade-ink`（无第二色时依次退 `--accent-2`、`--accent`）；分隔符 `｜` 用 `--font-mono` / `.82rem` / `--rule-strong`；页头底色为 `color-mix(in srgb, var(--bg-deep, var(--deck-bg)) 92%, transparent)` + 背景模糊，压在各页原 `.deck-bar` 覆盖值之上。
+- **交互**：hover / focus 统一为 `border-color:var(--accent)` + `color:var(--ink)` + `background:rgba(<accent>,.08)`；分享按钮沿用 `[data-share]`，由 `assets/deck.js` 接管（优先 `navigator.share`，否则复制链接）。
+- **禁止**：章节名 / 页码（`data-deck-total`）/ 文档码 / `SECTION · SHEET` 元数据 / `一个主题，一个世界` 副标（副标只放页脚）。进度条为 2px 主题色渐变线，贴在页头底边。
+- **响应式**：`≤48rem` 隐藏 `.deck-bar__link-domain`（链接只显示 `www` / `life100`）；`≤30rem` 隐藏分隔符、动作组 `gap:4px`、隐藏 `.deck-bar__share-text`，分享按钮变 34×34 图标方钮；`≤22.5rem` 隐藏两个域名链接，只留品牌 + 32×32 分享钮。
+- **对齐**：`.deck-bar__inner` 宽度 `max-width: calc(<正文上限> + 2×clamp(16px,4vw,56px))`，品牌左边缘与正文左边缘同一条竖线，即 `(100vw − 正文上限)/2`（1440 下 meaning 168px；正文上限更宽的旧页为 140–160px）。
+- **旧页兼容**：各页 `page.css` 里旧的 `.deck-bar` / `.brand__mark` / `.brand__name` 覆盖不必删除——`.deck-bar--std` 系列选择器特异性更高，会自动压过它们；只要求结构与 `--std` 标记正确。
+
+### 页脚 `deck-nav`
+
+```html
+<nav class="deck-nav deck-nav--std" aria-label="翻页导航">
+  <p class="deck-nav__brand"><span>引玉 ideahunt</span><b>一个主题，一个世界</b></p>
+  <div class="deck-nav__controls">
+    <button class="deck-nav__btn" type="button" data-deck-prev aria-label="上一页"><span aria-hidden="true">←</span></button>
+    <div class="deck-nav__ticks" data-deck-ticks role="group" aria-label="页面进度"></div>
+    <button class="deck-nav__btn" type="button" data-deck-next aria-label="下一页"><span aria-hidden="true">→</span></button>
+  </div>
+  <p class="deck-nav__meta"><span>© <i data-year>2026</i> 引玉 ideahunt</span><b>版权保留</b></p>
+</nav>
+```
+
+- **结构**：左「引玉 ideahunt / 一个主题，一个世界」｜ 中间 `← · 刻度 · →` ｜ 右「© 2026 引玉 ideahunt / 版权保留」。
+- **尺寸**：高 68px（`≤48rem` 58px、`≤30rem` 54px、`≤22.5rem` 50px）；全宽贴底，`padding-inline: max(clamp(16px,4vw,56px), (100vw − 正文上限)/2)`，与正文对齐；翻页钮 38×38 圆形描边，刻度条由 `deck.js` 按 `[data-slide]` 数量生成；底色 `color-mix(in srgb, var(--bg-deep, var(--deck-bg)) 94%, transparent)` + 背景模糊。
+- **排版**：左/右两列为两行小字（上 `.7rem` 等宽大字距 / 下 `.78rem` 品牌名，右侧第二行 `.7rem` 等宽 `--muted`）；`.deck-nav__meta span` 用 `--accent`，其余用 `--muted`；`≥48.01rem` 时中间控件绝对居中（`left:50%; translateX(-50%)`）。
+- **响应式**：`≤48rem` 隐藏左右两列，只留居中控件。
+
+### 迁移清单（旧页 / 新页通用）
+
+1. 页头替换为上面的结构，容器加 `deck-bar--std`：删掉旧版的 `deck-bar__rule`、`deck-bar__ideas`、章节名、页码、语言切换等一切多余节点。
+2. 页脚替换为三栏结构，容器加 `deck-nav--std`：删掉旧版单行 meta 与自定义居中 hack。
+3. 无需在各页 `page.css` 重复尺寸与断点；颜色只引用本主题 token（`--rule-strong` / `--accent` / `--ink` / `--muted`），不写死色值。若某主题旧规则特异性过高压过标准段，才在该页补一条同 `--std` 作用域的修正。
+4. 验收：四档视口（1440×900 / 768×1024 / 390×844 / 320×700）零横向 / 零纵向溢出、console 0；浅色主题同样检查按钮描边可见度。

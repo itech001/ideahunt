@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>学习力：读得顺，不等于学得会 | 引玉 ideahunt</title>
+  <meta name="description" content="学习力不是把资料读顺，而是编码、提取、迁移三段都成立：用自己的话把新知识挂到已知结构上，在不看资料时把它取出来，换个场景还能用得上。这一页拆掉「读=学」「重复=记住」「一万小时=线性」三个错觉，用遗忘曲线、四轮复习排程表、检索卡、费曼复述与交错练习，把「读过」变成「讲得出、用得上」，再配五句自检、六个练习和四周计划。">
+  <link rel="canonical" href="https://www.ideahunt.top/learning/">
+  <meta name="theme-color" content="#F1F5F2">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="引玉 ideahunt">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="学习力：读得顺，不等于学得会">
+  <meta property="og:description" content="输入感不是掌握。用遗忘曲线、间隔复习、必要难度与检索卡，把学习从「收集资料」改成「提取与迁移」。">
+  <meta property="og:url" content="https://www.ideahunt.top/learning/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        if (!document.querySelector('[data-slide].is-active')) {
+          var first = document.querySelector('[data-slide]');
+          if (first) first.classList.add('is-active');
+        }
+      }, 2500);
+    });
+  </script>
+  <link rel="stylesheet" href="../assets/deck.css">
+  <link rel="stylesheet" href="./assets/css/page.css">
+  <script defer src="../assets/deck.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="deck-bar deck-bar--std">
+    <div class="deck-bar__inner">
+      <a class="brand" href="https://www.ideahunt.top/" aria-label="返回引玉 ideahunt 主站">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 2.5v19M2.5 12h19"/><path d="M12 6.6l1.5 3.9 3.9 1.5-3.9 1.5L12 17.4l-1.5-3.9L6.6 12l3.9-1.5z"/></svg>
+        </span>
+        <span class="brand__wordmark"><span class="brand__name">引玉 ideahunt</span></span>
+      </a>
+      <div class="deck-bar__actions">
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://www.ideahunt.top/" aria-label="打开 www.ideahunt.top"><span>www<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://life100.ideahunt.top/" aria-label="打开 life100.ideahunt.top"><span>life100<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <button class="deck-bar__share" type="button" data-share aria-label="分享给朋友">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>
+          <span class="deck-bar__share-text">分享给朋友</span>
+        </button>
+      </div>
+    </div>
+    <div class="deck-bar__progress" aria-hidden="true"><i data-deck-bar></i></div>
+  </header>
+
+  <main class="deck" id="main" data-deck>
+    <div class="deck__slides" data-deck-slides>
+
+      <!-- 01 封面 -->
+      <section class="slide slide--cover is-active" id="top" data-slide data-chapter="序幕" aria-label="封面">
+        <div class="slide__inner cover">
+          <div class="cover__main">
+            <p class="hero__kicker"><span class="chip">LEVEL 11</span><span>现场手册</span><span class="dot" aria-hidden="true"></span><span>学习力</span></p>
+            <h1 class="hero__title"><span class="nowrap">学习力：</span><br class="br-m" aria-hidden="true"><wbr><span class="nowrap">读得顺，</span><span class="nowrap">不等于学得会</span></h1>
+            <p class="hero__en" lang="en">Encoding, retrieval, transfer — the three moves of learning</p>
+            <p class="hero__lead">学完就忘，通常不是记性差，而是把「输入」当成了「学会」。这一页把学习拆成编码、提取、迁移三段，配上遗忘曲线、复习排程表、检索卡与交错练习，让「读过」变成「讲得出、用得上」。</p>
+            <blockquote class="hero__quote">
+              <p>读得顺是熟悉感；讲得出、用得上，才是掌握。</p>
+              <cite>—— 本页的出发点</cite>
+            </blockquote>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#what">先看定义 <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#tools">直接看检索卡</a>
+            </div>
+            <p class="cover__strip" aria-label="学习的三个阶段"><span>01 编码</span><span>02 提取</span><span>03 迁移</span></p>
+          </div>
+          <aside class="cover__toc" aria-label="关键章节">
+            <p class="cover__toc-title">关键章节<span>KEY SECTIONS</span></p>
+            <ol class="cover__toc-list">
+              <li><a href="#what"><span>02</span>定义 · 三段式</a></li>
+              <li><a href="#model-1"><span>04</span>遗忘与间隔</a></li>
+              <li><a href="#model-2"><span>05</span>必要难度</a></li>
+              <li><a href="#tools"><span>06</span>三件工具</a></li>
+              <li><a href="#check"><span>08</span>五句自检</a></li>
+              <li><a href="#plan"><span>11</span>四周计划</a></li>
+            </ol>
+            <p class="cover__imprint"><span>LEVEL 11</span>引玉 ideahunt · 主题手册<br>14 屏 · 2026</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 02 定义 -->
+      <section class="slide" id="what" data-slide data-chapter="定义" aria-label="学习是什么">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">02</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">先看定义</p>
+              <h2>学习是编码、提取、迁移三段，<span class="nowrap">缺一段都不算会</span></h2>
+              <p class="chapter-head__lead">不是「看过、听过、划过了」，而是能在不看资料时取出来，换个场景还能用。</p>
+            </div>
+          </header>
+
+          <div class="pipeline">
+            <article class="pipe">
+              <span class="pipe__no" aria-hidden="true">01</span>
+              <h3>编码</h3>
+              <p>把新信息挂到已有结构上：用自己的话写一遍，找出它和你已知的哪件事相似、哪件事相反。</p>
+            </article>
+            <article class="pipe">
+              <span class="pipe__no" aria-hidden="true">02</span>
+              <h3>提取</h3>
+              <p>合上资料回忆、做题、讲给别人听。每取一次，路径就短一分；只读不取，路径一直是别人的。</p>
+            </article>
+            <article class="pipe">
+              <span class="pipe__no" aria-hidden="true">03</span>
+              <h3>迁移</h3>
+              <p>换场景、换问法，看它是否还成立。不能迁移的知识，只在练习过的那个位置上有效。</p>
+            </article>
+          </div>
+
+          <p class="formula" role="img" aria-label="学习约等于编码乘以提取乘以迁移">
+            <span>学习</span><span class="formula__sign" aria-hidden="true">≈</span><span>编码</span><span class="formula__sign" aria-hidden="true">×</span><span>提取</span><span class="formula__sign" aria-hidden="true">×</span><span>迁移</span>
+          </p>
+          <p class="formula__note">用乘法不是修辞：任何一段接近零，整体就接近零。把「懂了」当成终点，通常就是漏掉了后两段。</p>
+          <p class="chapter-note">「知道在哪查」也是合法目标，但它练的是检索能力，不是掌握；两种目标要配不同的练习方式。</p>
+        </div>
+      </section>
+
+      <!-- 03 三个误解 -->
+      <section class="slide" id="myths" data-slide data-chapter="三个误解" aria-label="三个误解">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">03</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">先拆掉三个误会</p>
+              <h2>读得顺、重复多、练得久，<span class="nowrap">都不等于学会</span></h2>
+              <p class="chapter-head__lead">三个说法都很符合直觉，也都曾被实验反复检查。它们共同的问题，是把「当时的感受」当成了「之后的留存」。</p>
+            </div>
+          </header>
+
+          <ol class="mistakes">
+            <li class="mistake">
+              <span class="mistake__tag" aria-hidden="true">误解 01</span>
+              <div>
+                <h3>读 = 学</h3>
+                <p>重读与划线让页面变熟，再看时更顺；这种顺来自再认，不来自回忆。Dunlosky 等（2013）评估十种常见方法，重读与划线都排在低效用一档。</p>
+                <p class="mistake__truth"><span>其实</span>能合上讲出来，才算编码完成。</p>
+              </div>
+            </li>
+            <li class="mistake">
+              <span class="mistake__tag" aria-hidden="true">误解 02</span>
+              <div>
+                <h3>重复 = 记住</h3>
+                <p>集中重复能让你当天更流利，但一周后未必还取得到。Roediger 与 Karpicke（2006）让两组分别重复阅读与重复测验，一周后测验组的回忆更好。</p>
+                <p class="mistake__truth"><span>其实</span>记忆是被「取」出来的，不是被「放」进去的。</p>
+              </div>
+            </li>
+            <li class="mistake">
+              <span class="mistake__tag" aria-hidden="true">误解 03</span>
+              <div>
+                <h3>一万小时 = 线性</h3>
+                <p>「一万小时」是对刻意练习研究的流行化转述。Ericsson 等人的原研究强调有目标、有反馈、逐级加难的练习；小时数是条件之一，不是保证。</p>
+                <p class="mistake__truth"><span>其实</span>练什么、怎么反馈，比练多久更决定结果。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 04 遗忘与间隔 -->
+      <section class="slide" id="model-1" data-slide data-chapter="模型 · 遗忘" aria-label="遗忘曲线与间隔复习">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">04</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">模型一 · 遗忘与间隔</p>
+              <h2>遗忘是默认设置，<span class="nowrap">间隔是对策</span></h2>
+              <p class="chapter-head__lead">不再提取，可提取程度会先陡后缓地下降。Ebbinghaus（1885）用无意义音节与「节省法」画出这条曲线：它描述趋势，不是每个人的精确刻度。</p>
+            </div>
+          </header>
+
+          <figure class="curve">
+            <div class="curve__head"><span class="curve__label">可提取程度</span><span class="curve__hint">定性示意，非精确数据</span></div>
+            <svg viewBox="0 0 720 230" role="img" aria-label="遗忘曲线：不复习时快速下降，按 1 天、7 天、30 天复习则每次回升并保持更高">
+              <g class="curve__grid" aria-hidden="true">
+                <line x1="52" y1="182" x2="700" y2="182"/>
+                <line x1="52" y1="30" x2="52" y2="182"/>
+                <line x1="52" y1="120" x2="700" y2="120"/>
+                <line x1="326" y1="30" x2="326" y2="182"/>
+                <line x1="514" y1="30" x2="514" y2="182"/>
+              </g>
+              <g class="curve__ticks" aria-hidden="true">
+                <line x1="52" y1="182" x2="52" y2="190"/>
+                <line x1="150" y1="182" x2="150" y2="190"/>
+                <line x1="326" y1="182" x2="326" y2="190"/>
+                <line x1="514" y1="182" x2="514" y2="190"/>
+                <line x1="700" y1="182" x2="700" y2="190"/>
+              </g>
+              <g class="curve__time" aria-hidden="true">
+                <text x="52" y="210">学完</text>
+                <text x="150" y="210" text-anchor="middle">当天</text>
+                <text x="326" y="210" text-anchor="middle">1 天</text>
+                <text x="514" y="210" text-anchor="middle">7 天</text>
+                <text x="700" y="210" text-anchor="end">30 天</text>
+              </g>
+              <path class="curve__line curve__line--once" d="M52 42 C74 92 110 126 150 142 C220 166 300 173 380 177 C480 181 580 181 700 181"/>
+              <path class="curve__line curve__line--spaced" d="M52 42 C72 96 110 128 150 140 L150 128 C190 132 260 136 326 144 L326 92 C380 98 460 104 514 112 L514 84 C570 90 640 94 700 98"/>
+              <g class="curve__dots" aria-hidden="true">
+                <circle cx="150" cy="128" r="4"/>
+                <circle cx="326" cy="92" r="4"/>
+                <circle cx="514" cy="84" r="4"/>
+              </g>
+            </svg>
+            <p class="curve__legend"><span class="curve__key curve__key--once" aria-hidden="true"></span>学完不复习<span class="curve__key curve__key--spaced" aria-hidden="true"></span>按 1 / 7 / 30 天复习（橙色点为复习动作）</p>
+          </figure>
+
+          <table class="sched">
+            <caption>复习排程表 · 一个概念的四次接触</caption>
+            <thead>
+              <tr><th scope="col">轮次</th><th scope="col">时间</th><th scope="col">动作</th><th scope="col">时长</th><th scope="col">完成标志</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">第 1 轮</th><td>学完当天</td><td>合上讲一遍骨架</td><td>10 分钟</td><td>不看笔记能说出三步</td></tr>
+              <tr><th scope="row">第 2 轮</th><td>第 1 天</td><td>检索卡自测，先答后翻</td><td>8 分钟</td><td>能指出卡在哪一步</td></tr>
+              <tr><th scope="row">第 3 轮</th><td>第 7 天</td><td>交错练习，混两类题</td><td>15 分钟</td><td>错因写成具体步骤</td></tr>
+              <tr><th scope="row">第 4 轮</th><td>第 30 天</td><td>换场景复述给外行</td><td>10 分钟</td><td>对方能复述第一句</td></tr>
+            </tbody>
+          </table>
+          <p class="chapter-note">间隔不是越久越好：要保留到什么时候，就按那个长度拉长间隔。Cepeda 等（2006）对大量实验的元分析结论是分散练习优于集中练习。</p>
+        </div>
+      </section>
+
+      <!-- 05 必要难度 -->
+      <section class="slide" id="model-2" data-slide data-chapter="模型 · 难度" aria-label="必要难度">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">05</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">模型二 · 必要难度</p>
+              <h2>把提取调难一点，<span class="nowrap">长期才留得住</span></h2>
+              <p class="chapter-head__lead">Bjork 把这类安排叫「合意困难」：练习时更吃力、表现更差，但长期保持与迁移更好。关键在「合意」——难度落在你现有能力的前一格。</p>
+            </div>
+          </header>
+
+          <div class="diff" aria-label="四种合意困难的做法、短期表现、长期收益与常见误用">
+            <div class="diff__row diff__row--head" aria-hidden="true">
+              <span>做法</span><span>短期表现</span><span>长期收益</span><span>常见误用</span>
+            </div>
+            <article class="diff__row">
+              <div class="diff__what"><b>检索练习</b><span>先回忆，再看答案</span></div>
+              <p>答不出，很挫败</p>
+              <p>提取路径变短</p>
+              <p>只测不反馈，错了就过</p>
+            </article>
+            <article class="diff__row">
+              <div class="diff__what"><b>交错练习</b><span>把不同题型混排</span></div>
+              <p>当场正确率下降</p>
+              <p>学会判断该用哪一招</p>
+              <p>基本步骤还没学会就混排</p>
+            </article>
+            <article class="diff__row">
+              <div class="diff__what"><b>生成</b><span>先自己写答案或例子</span></div>
+              <p>写得慢，不像样</p>
+              <p>新信息挂得上钩</p>
+              <p>缺先备知识，硬生成变成瞎猜</p>
+            </article>
+            <article class="diff__row">
+              <div class="diff__what"><b>延迟反馈</b><span>做完一组再对答案</span></div>
+              <p>不确定感更强</p>
+              <p>错误记得更清楚</p>
+              <p>拖太久，忘了当时怎么想</p>
+            </article>
+          </div>
+          <p class="chapter-note">不合意的困难不会带来长期收益：材料远超现有水平、缺先备知识、睡眠不足——这些只带来挫败。</p>
+        </div>
+      </section>
+
+      <!-- 06 工具箱 -->
+      <section class="slide" id="tools" data-slide data-chapter="工具" aria-label="三件学习工具">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">06</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">工具箱</p>
+              <h2>三件工具：取出来、讲出去、混着练</h2>
+              <p class="chapter-head__lead">分别对应提取、迁移和辨别。都不需要新软件——一张纸、一支笔、一个愿意听你讲三分钟的人就够。</p>
+            </div>
+          </header>
+
+          <div class="tools">
+            <article class="tool">
+              <span class="tool__no" aria-hidden="true">01</span>
+              <div class="tool__head"><b>检索卡</b><span lang="en">RETRIEVAL CARD</span></div>
+              <p class="tool__when">什么时候用：每天开始学习的头 10 分钟，或睡前。</p>
+              <p class="tool__how">正面只写一个问题，背面写三行答案骨架，不抄原文；先答，再翻。</p>
+              <div class="rcard" aria-label="检索卡示例：正面问题，背面三行答案">
+                <div class="rcard__face">
+                  <span class="rcard__tag">正面 · 问题</span>
+                  <p>间隔效应为什么成立？</p>
+                </div>
+                <div class="rcard__face rcard__face--back">
+                  <span class="rcard__tag">背面 · 骨架</span>
+                  <p>① 提取要重建路径<br>② 间隔让一点遗忘发生<br>③ 重建比再认费力</p>
+                </div>
+              </div>
+            </article>
+            <article class="tool">
+              <span class="tool__no" aria-hidden="true">02</span>
+              <div class="tool__head"><b>费曼式复述</b><span lang="en">FEYNMAN</span></div>
+              <p class="tool__when">什么时候用：一个概念你自认为「懂了」的时候。</p>
+              <p class="tool__how">选一个概念，不看资料讲 3 分钟，不许用行话；卡住的地方标记，回去补，再讲一遍。</p>
+              <p class="tool__eg"><span aria-hidden="true">例</span>把「间隔效应」讲成「隔几天再回忆，比连读十遍更牢」。</p>
+              <ul class="tool__steps">
+                <li>讲给外行，不是讲给同事</li>
+                <li>第一句必须是结论</li>
+                <li>对方能复述，才算讲清</li>
+              </ul>
+            </article>
+            <article class="tool">
+              <span class="tool__no" aria-hidden="true">03</span>
+              <div class="tool__head"><b>交错练习表</b><span lang="en">INTERLEAVING</span></div>
+              <p class="tool__when">什么时候用：基本步骤会了，开始练「什么时候用哪一招」。</p>
+              <p class="tool__how">一次 15 分钟，三类题各 2 道，顺序打乱；不按题型分块，做完只记「错在第几步」。</p>
+              <p class="tool__eg"><span aria-hidden="true">例</span>A/B/C 三类题交替出现，不在同一类上连做五道。</p>
+              <ul class="tool__steps">
+                <li>三类题写在同一条时间轴上</li>
+                <li>混合后不看答案，先自评</li>
+                <li>下次开局先做上次错的类</li>
+              </ul>
+            </article>
+          </div>
+          <p class="chapter-note">工具的差别在「先答后看」：先看答案的复习，仍然只完成了编码。</p>
+        </div>
+      </section>
+
+      <!-- 07 代价 -->
+      <section class="slide" id="cost" data-slide data-chapter="代价" aria-label="学习错觉的代价">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">07</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">算账</p>
+              <h2>努力的账单，<span class="nowrap">三个月后才寄到</span></h2>
+              <p class="chapter-head__lead">下面四种做法在当下都让人感觉良好；它们的成本不在今天，而在你真正要用的时候。</p>
+            </div>
+          </header>
+
+          <div class="ledger">
+            <article class="ledger__row">
+              <span class="ledger__key" aria-hidden="true">存</span>
+              <div class="ledger__body">
+                <h3>收藏 · 存下来就安心</h3>
+                <p>资料越存越多，回看越来越少。收集降低了「没学」的焦虑，却不产生提取路径；等到要用，仍然从零开始。</p>
+              </div>
+              <span class="ledger__tag">机制</span>
+            </article>
+            <article class="ledger__row">
+              <span class="ledger__key" aria-hidden="true">划</span>
+              <div class="ledger__body">
+                <h3>划线 · 页面变花</h3>
+                <p>划线让重点醒目，也让「我处理过」的感觉变强。Dunlosky 等的评估里，重读与划线属于低效用；它们更多在编码，而不是在提取。</p>
+              </div>
+              <span class="ledger__tag">综述</span>
+            </article>
+            <article class="ledger__row">
+              <span class="ledger__key" aria-hidden="true">突</span>
+              <div class="ledger__body">
+                <h3>突击 · 考前集中</h3>
+                <p>集中学习能把短期表现拉起来，这也是它流行的原因。Roediger 与 Karpicke 的对比显示，一周后重复测验组的回忆优于重复阅读组。</p>
+              </div>
+              <span class="ledger__tag">实验</span>
+            </article>
+            <article class="ledger__row">
+              <span class="ledger__key" aria-hidden="true">单</span>
+              <div class="ledger__body">
+                <h3>单练 · 只刷一种题型</h3>
+                <p>分块练习让当下正确率好看；混合练习当下更乱，但后测更能分辨题型。Kornell 与 Bjork（2008）在类别归纳上看到了这个差异。</p>
+              </div>
+              <span class="ledger__tag">实验</span>
+            </article>
+          </div>
+          <p class="cost__note">这些是学习科学里的机制与实验结论，不是给个人的诊断；你的具体卡点，下一屏自检。</p>
+        </div>
+      </section>
+
+      <!-- 08 自检 -->
+      <section class="slide" id="check" data-slide data-chapter="自检" aria-label="学习状态自检">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">08</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">动手做</p>
+              <h2>用五句话，给自己的学习做一次体检</h2>
+              <p class="chapter-head__lead">按 1（完全不符合）到 5（非常符合）打分。它不评价你这个人，只帮你看清该从哪一段补起。</p>
+            </div>
+          </header>
+
+          <ol class="quiz">
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">01</span>
+              <p>这周我至少合上资料，凭记忆写过一次要点。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">02</span>
+              <p>不看笔记，我能说出上周所学内容的三个关键点。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">03</span>
+              <p>我的复习有固定间隔（例如 1 天、7 天、30 天），而不是考前一晚集中。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">04</span>
+              <p>练习时我混着做不同题型或主题，而不是只刷同一种。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">05</span>
+              <p>我学完一个概念后，能用自己的话讲给外行听，并让他复述第一句。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+          </ol>
+
+          <div class="quiz__score">
+            <p><b>5—10 分</b>：先做两件事——把重读换成「合上讲一遍」，把 1 / 7 / 30 天复习排进日历。</p>
+            <p><b>11—17 分</b>：编码够了、提取不足。加检索卡与交错练习，每次只盯一个卡点。</p>
+            <p><b>18—25 分</b>：方法在转。下一步是迁移：每月把两个概念用进真实任务，写「哪里像、哪里不像」。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 练习 1-3 -->
+      <section class="slide" id="practice-1" data-slide data-chapter="六个练习" aria-label="六个练习 · 上">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">09</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">可以马上开始 · 1—3</p>
+              <h2>先把「取出来」变成日常</h2>
+              <p class="chapter-head__lead">三件事都不需要新工具：一张卡、三分钟、三个日历提醒。</p>
+            </div>
+          </header>
+
+          <ol class="drills">
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">01</span>
+              <div>
+                <h3>一张检索卡 <span class="drill__tag">每天 10 分钟</span></h3>
+                <p>选昨天学过的一个概念，正面写问题，背面写三行骨架；先答后翻。</p>
+                <p class="drill__done"><span>完成标志</span>三天后不看资料仍能答出，并能指出自己卡在哪一步。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">02</span>
+              <div>
+                <h3>费曼三分钟 <span class="drill__tag">每周 2 次</span></h3>
+                <p>找一个外行，不许用行话，讲清一个概念；对方提问时，不许用「这个很复杂」挡回去。</p>
+                <p class="drill__done"><span>完成标志</span>对方能复述第一句，并问出一个你没准备的问题。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">03</span>
+              <div>
+                <h3>间隔排程 <span class="drill__tag">每次学完就做</span></h3>
+                <p>学完立刻在日历上放 1 天、7 天、30 天三个 10 分钟提醒，写明那天做什么，而不是只写「复习」。</p>
+                <p class="drill__done"><span>完成标志</span>三次提醒都执行过，第三次能直接做题而不是重看。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 10 练习 4-6 -->
+      <section class="slide" id="practice-2" data-slide data-chapter="六个练习" aria-label="六个练习 · 下">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">10</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">可以马上开始 · 4—6</p>
+              <h2>再把「混着练」与「换场景」加进来</h2>
+              <p class="chapter-head__lead">提取顺了，才轮到辨别与迁移；顺序反了，只会增加挫败。</p>
+            </div>
+          </header>
+
+          <ol class="drills">
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">04</span>
+              <div>
+                <h3>交错练习表 <span class="drill__tag">每周 3 次 · 每次 15 分钟</span></h3>
+                <p>三类题各 2 道，打乱顺序；做完再对答案，只记「错在第几步」。</p>
+                <p class="drill__done"><span>完成标志</span>混合正确率低于分块，但你写下了至少三处具体错因。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">05</span>
+              <div>
+                <h3>延迟反馈 <span class="drill__tag">每次练习后</span></h3>
+                <p>做完一组再对答案；错题旁写两行——「错在哪一步」「下次先做什么」。</p>
+                <p class="drill__done"><span>完成标志</span>隔一天重做错题，能说出上次错在哪儿。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">06</span>
+              <div>
+                <h3>一次真实迁移 <span class="drill__tag">每周 1 次</span></h3>
+                <p>把本周一个概念用进真实任务（工作、生活都行），写 200 字「哪里像、哪里不像」。</p>
+                <p class="drill__done"><span>完成标志</span>写出的「不像」至少两条，且能说清哪条限制了它的适用。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 11 四周计划 -->
+      <section class="slide" id="plan" data-slide data-chapter="四周计划" aria-label="四周学习计划">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">11</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">把工具变成日程</p>
+              <h2>四周，把方法装进日历</h2>
+              <p class="chapter-head__lead">不要一次改造全部习惯。每周一个主题，每个动作都能在一周内做完。</p>
+            </div>
+          </header>
+
+          <div class="plan">
+            <article class="plan__block">
+              <div class="plan__head"><b>第 1 周</b><span>选材与基线</span></div>
+              <ul class="plan__list">
+                <li>选一个四周内要学、且可测的东西。</li>
+                <li>做一次不看资料的回忆，记下说得出与说不出。</li>
+                <li>在日历放 1 / 7 / 30 天三个提醒。</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 2 周</b><span>检索与复述</span></div>
+              <ul class="plan__list">
+                <li>每天 1 张检索卡，10 分钟。</li>
+                <li>每周 2 次费曼三分钟。</li>
+                <li>错题只写「错在哪一步」，不抄整题。</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 3 周</b><span>交错与迁移</span></div>
+              <ul class="plan__list">
+                <li>每周 3 次交错练习，每次 15 分钟。</li>
+                <li>做完一组再对答案，延迟反馈。</li>
+                <li>把一个概念用进真实任务，写「像 / 不像」。</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 4 周</b><span>复盘与固化</span></div>
+              <ul class="plan__list">
+                <li>重做第 1 周的基线回忆，对比能说出的点。</li>
+                <li>删掉无效动作，只留两个能坚持的。</li>
+                <li>把下一轮的 1 / 7 / 30 天提醒排好。</li>
+              </ul>
+            </article>
+          </div>
+          <p class="chapter-note">四周验收：第 4 周重做第 1 周的题，不看资料，能多说出关键点，并能讲给外行听。</p>
+        </div>
+      </section>
+
+      <!-- 12 边界 -->
+      <section class="slide" id="boundaries" data-slide data-chapter="边界" aria-label="学习的边界">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">12</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">边界</p>
+              <h2>方法有效，也有它不该越过的线</h2>
+              <p class="chapter-head__lead">学习科学的结论有条件：材料、先备知识、目标与保留期都会改变最优做法。</p>
+            </div>
+          </header>
+
+          <ul class="bounds">
+            <li class="bound">
+              <b>不是收集资料，而是让资料经过提取与迁移</b>
+              <p>存得多，不等于会得多；没有取出来的动作，资料只是换了个地方存放。</p>
+            </li>
+            <li class="bound">
+              <b>不是只练喜欢的题型，而是按使用场景混合练习</b>
+              <p>舒适区不会长出提取路径；交错的前提是基本步骤已经会了。</p>
+            </li>
+            <li class="bound">
+              <b>不是把「懂了」当「会了」，而是能在不看资料、换个场景下做出来</b>
+              <p>「懂了」是当下的主观感受，「会了」是条件变化后仍然成立。</p>
+            </li>
+            <li class="bound">
+              <b>不是间隔拉得越长越好，而是与保留期匹配</b>
+              <p>两周后要用和两年后要用，间隔不同；间隔过长，提取会退化成重学。</p>
+            </li>
+            <li class="bound">
+              <b>不是所有内容都值得深学，而是先判断用途与验证标准</b>
+              <p>有些知识只需要知道在哪查、怎么核对；把检索能力当成掌握，也会浪费时间。</p>
+            </li>
+          </ul>
+          <p class="chapter-note">本页是学习方法的科普整理，不构成教育测量、医学或心理诊断建议；若存在阅读、注意或记忆方面的持续困难，请咨询专业人士。</p>
+        </div>
+      </section>
+
+      <!-- 13 索引 -->
+      <section class="slide" id="chapters" data-slide data-chapter="索引" aria-label="章节索引">
+        <div class="slide__inner slide__inner--wide">
+          <header class="index-head">
+            <p class="index-head__kicker">手册索引 · 11 站</p>
+            <h2>从任意一站重新进入</h2>
+            <p>每一站都能单独读；连起来，是一套完整的学习动作。</p>
+          </header>
+          <nav class="index-list" aria-label="章节索引">
+            <a class="index-row" href="#what"><span class="index-row__no" aria-hidden="true">02</span><span class="index-row__text"><strong>定义</strong><small>编码、提取、迁移三段</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#myths"><span class="index-row__no" aria-hidden="true">03</span><span class="index-row__text"><strong>三个误解</strong><small>读、重复、一万小时</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#model-1"><span class="index-row__no" aria-hidden="true">04</span><span class="index-row__text"><strong>遗忘与间隔</strong><small>曲线、四轮排程</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#model-2"><span class="index-row__no" aria-hidden="true">05</span><span class="index-row__text"><strong>必要难度</strong><small>检索、交错、生成、延迟反馈</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#tools"><span class="index-row__no" aria-hidden="true">06</span><span class="index-row__text"><strong>三件工具</strong><small>检索卡、费曼、交错表</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#cost"><span class="index-row__no" aria-hidden="true">07</span><span class="index-row__text"><strong>代价</strong><small>收藏、划线、突击、单练</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#check"><span class="index-row__no" aria-hidden="true">08</span><span class="index-row__text"><strong>五句自检</strong><small>1—5 分，三段建议</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#practice-1"><span class="index-row__no" aria-hidden="true">09</span><span class="index-row__text"><strong>练习 1—3</strong><small>检索卡、三分钟、排程</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#practice-2"><span class="index-row__no" aria-hidden="true">10</span><span class="index-row__text"><strong>练习 4—6</strong><small>交错、延迟反馈、迁移</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#plan"><span class="index-row__no" aria-hidden="true">11</span><span class="index-row__text"><strong>四周计划</strong><small>选材、检索、交错、复盘</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#boundaries"><span class="index-row__no" aria-hidden="true">12</span><span class="index-row__text"><strong>边界</strong><small>五条不能越的线</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+          </nav>
+          <div class="index-cta">
+            <p>这一篇讲完了。去 life100 看看，或回主站选别的主题。</p>
+            <a class="btn btn--primary" href="https://life100.ideahunt.top/">去 life100.ideahunt.top <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 资料 -->
+      <section class="slide slide--closing" id="sources" data-slide data-chapter="资料" aria-label="资料与说明">
+        <div class="slide__inner">
+          <p class="slide-tag">资料与说明</p>
+          <h2 class="sources__title">每一处都回到原文</h2>
+          <ul class="sources">
+            <li>Hermann Ebbinghaus《Über das Gedächtnis》（1885）：遗忘曲线与「节省法」；原实验用无意义音节，曲线是趋势，不是精确刻度。</li>
+            <li>Henry L. Roediger III &amp; Jeffrey D. Karpicke（2006，<i>Psychological Science</i>）：测试效应——重复测验组在一周后的回忆优于重复阅读组。</li>
+            <li>Nicholas J. Cepeda 等（2006，<i>Psychological Bulletin</i>）：间隔效应元分析——分散练习优于集中练习，最佳间隔随保留期增长。</li>
+            <li>John Dunlosky 等（2013，<i>Psychological Science in the Public Interest</i>）：评估十种学习法；练习测验与分散练习高效，重读、划线、总结被评为低效用。</li>
+            <li>Jeffrey D. Karpicke &amp; Janell R. Blunt（2011，<i>Science</i>）：检索练习在长期保持上优于概念图式的精加工学习。</li>
+            <li>Nate Kornell &amp; Robert A. Bjork（2008，<i>Psychological Science</i>）：交错练习促进类别归纳，尽管学习者当下的自评更差。</li>
+            <li>Robert A. Bjork &amp; Elizabeth L. Bjork（2011）：合意困难；另见 Soderstrom &amp; Bjork（2015）〈Learning versus performance〉——练习时的表现不等于学习。</li>
+            <li>Norman J. Slamecka &amp; Patricia Graf（1978，<i>JEP: Human Learning and Memory</i>）：生成效应——自己生成的材料比直接读到的记得更牢。</li>
+            <li>K. Anders Ericsson、Ralf T. Krampe &amp; Clemens Tesch-Römer（1993，<i>Psychological Review</i>）：刻意练习研究；「一万小时」是流行化转述，原研究不支持小时数线性保证结果。</li>
+            <li>Peter C. Brown、Henry L. Roediger III &amp; Mark A. McDaniel《Make It Stick》（2014，中译《认知天性》）：面向大众的学习科学综述。</li>
+          </ul>
+          <p class="sources__note">本页没有虚构数据、研究名或引言；曲线为定性示意，具体结论以原文为准。</p>
+          <div class="closing-links">
+            <a class="closing__domain" href="https://life100.ideahunt.top/">life100.ideahunt.top <span aria-hidden="true">↗</span></a>
+            <a class="closing__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="closing__line">引玉 ideahunt · 一个主题，一个世界。</p>
+          <p class="closing__meta">© <span data-year>2026</span> 引玉 ideahunt. 本页为独立主题页。</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="deck-nav deck-nav--std" aria-label="翻页导航">
+    <p class="deck-nav__brand"><span>引玉 ideahunt</span><b>一个主题，一个世界</b></p>
+    <div class="deck-nav__controls">
+      <button class="deck-nav__btn" type="button" data-deck-prev aria-label="上一页"><span aria-hidden="true">←</span></button>
+      <div class="deck-nav__ticks" data-deck-ticks role="group" aria-label="页面进度"></div>
+      <button class="deck-nav__btn" type="button" data-deck-next aria-label="下一页"><span aria-hidden="true">→</span></button>
+    </div>
+    <p class="deck-nav__meta"><span>© <i data-year>2026</i> 引玉 ideahunt</span><b>版权保留</b></p>
+  </nav>
+</body>
+</html>

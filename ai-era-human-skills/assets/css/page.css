@@ -1728,3 +1728,9 @@ html.js .hero__stats {
   .slide { --header-h: 40px; --nav-h: 74px; }
 }
 
+
+/* 标准页头/页脚：浅底上把描边提亮一级，保证方钮与分隔线可见 */
+.deck-bar--std .deck-bar__link,
+.deck-bar--std .deck-bar__share { border-color: var(--line); }
+.deck-bar--std .deck-bar__sep { color: var(--line); }
+.deck-nav--std { border-top-color: var(--line); }

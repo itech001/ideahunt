@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>信任：是押注，不是感觉 | 引玉 ideahunt</title>
+  <meta name="description" content="信任不是一种感觉，而是在不确定下，愿意把后果交给对方的一次押注。这一页用 ABI 三柱、信任账簿和修复四步，把信任拆成可观察的动作：守时、兑现、坏消息提前说、承认不知道，也看见迟到、失约、隐瞒与抢功如何支出余额；再配三件工具、五句自检、六个练习与四周计划，让每一次小承诺都能闭环。">
+  <link rel="canonical" href="https://www.ideahunt.top/trust/">
+  <meta name="theme-color" content="#0F1720">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="引玉 ideahunt">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="信任：是押注，不是感觉">
+  <meta property="og:description" content="信任是在不确定下，愿意把后果交给对方。用 ABI 三柱、信任账簿与修复四步，看清每一次守时与隐瞒如何改变余额。">
+  <meta property="og:url" content="https://www.ideahunt.top/trust/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        if (!document.querySelector('[data-slide].is-active')) {
+          var first = document.querySelector('[data-slide]');
+          if (first) first.classList.add('is-active');
+        }
+      }, 2500);
+    });
+  </script>
+  <link rel="stylesheet" href="../assets/deck.css">
+  <link rel="stylesheet" href="./assets/css/page.css">
+  <script defer src="../assets/deck.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="deck-bar deck-bar--std">
+    <div class="deck-bar__inner">
+      <a class="brand" href="https://www.ideahunt.top/" aria-label="返回引玉 ideahunt 主站">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 2.5v19M2.5 12h19"/><path d="M12 6.6l1.5 3.9 3.9 1.5-3.9 1.5L12 17.4l-1.5-3.9L6.6 12l3.9-1.5z"/></svg>
+        </span>
+        <span class="brand__wordmark"><span class="brand__name">引玉 ideahunt</span></span>
+      </a>
+      <div class="deck-bar__actions">
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://www.ideahunt.top/" aria-label="打开 www.ideahunt.top"><span>www<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://life100.ideahunt.top/" aria-label="打开 life100.ideahunt.top"><span>life100<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <button class="deck-bar__share" type="button" data-share aria-label="分享给朋友">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>
+          <span class="deck-bar__share-text">分享给朋友</span>
+        </button>
+      </div>
+    </div>
+    <div class="deck-bar__progress" aria-hidden="true"><i data-deck-bar></i></div>
+  </header>
+
+  <main class="deck" id="main" data-deck>
+    <div class="deck__slides" data-deck-slides>
+
+      <!-- 01 封面 -->
+      <section class="slide slide--cover is-active" id="top" data-slide data-chapter="序幕" aria-label="封面">
+        <div class="slide__inner cover">
+          <div class="cover__main">
+            <p class="cover__manifest" aria-hidden="true"><span>TRUST LEDGER</span><span>DOUBLE ENTRY</span><span>LEVEL 16</span></p>
+            <p class="hero__kicker"><span>现场手册</span><span class="dot" aria-hidden="true"></span><span>信任</span></p>
+            <h1 class="hero__title"><span class="nowrap">信任：</span><br class="br-m" aria-hidden="true"><wbr><span class="nowrap">是押注，</span><span class="nowrap">不是感觉</span></h1>
+            <p class="hero__en" lang="en">Trust is a bet on the future, not a feeling</p>
+            <p class="hero__lead">信任不是一种感觉，而是你愿意把后果交出去的一次押注：押对方做得到、为你着想、说的是真话。这一页把这笔押注拆成可看的账簿——哪些小事在存入，哪次隐瞒在支出，透支之后又该怎么修复。</p>
+            <blockquote class="hero__quote">
+              <p>信任，是在看不清结果的时候，仍然愿意把后果交给你。</p>
+              <cite>—— 本页对信任的定义</cite>
+            </blockquote>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#what">先看定义 <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#tools">直接看三件工具</a>
+            </div>
+          </div>
+          <aside class="cover__toc" aria-label="关键章节">
+            <p class="cover__toc-title">关键章节<span>KEY SECTIONS</span></p>
+            <ol class="cover__toc-list">
+              <li><a href="#what"><span>02</span>定义 · 一笔押注</a></li>
+              <li><a href="#myths"><span>03</span>三个误解</a></li>
+              <li><a href="#model-1"><span>04</span>ABI 三柱</a></li>
+              <li><a href="#model-2"><span>05</span>信任账簿</a></li>
+              <li><a href="#tools"><span>06</span>三件工具</a></li>
+              <li><a href="#plan"><span>11</span>四周计划</a></li>
+            </ol>
+            <p class="cover__imprint"><span>LEVEL 16</span>引玉 ideahunt · 主题手册<br>14 屏 · 2026</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 02 定义 -->
+      <section class="slide" id="what" data-slide data-chapter="定义" aria-label="信任的定义">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">02</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">先看定义</p>
+              <h2>信任不是好感，<span class="nowrap">是在不确定下把后果交出去</span></h2>
+              <p class="chapter-head__lead">好感说的是你喜欢这个人；信任说的是你敢不敢把事交给他。前者不需要代价，后者一定要承担后果。</p>
+            </div>
+          </header>
+
+          <div class="define">
+            <p class="define__label">DEFINITION · 本页定义</p>
+            <p class="define__line"><span>信任</span><b aria-hidden="true">＝</b><span>在不确定下，<em>愿意把后果交给对方</em></span></p>
+            <p class="define__sub">不是「我觉得你人不错」，而是「我算过风险，仍愿意让你替我做这件事」。判断标准只看一件事：你敢不敢把后果留在对方手里。</p>
+          </div>
+
+          <div class="bet">
+            <p class="bet__head"><span>信任押注单 · TRUST BET</span><span>一份可核对的押注</span></p>
+            <dl class="bet__grid">
+              <div class="bet__row"><dt>标的</dt><dd>对方未来的行为</dd></div>
+              <div class="bet__row"><dt>期限</dt><dd>下一次交付，或下一次犯错</dd></div>
+              <div class="bet__row"><dt>赔付</dt><dd>你承担返工、解释与情绪成本</dd></div>
+              <div class="bet__row"><dt>风控</dt><dd>可验证的承诺，加上可退出的边界</dd></div>
+            </dl>
+          </div>
+          <p class="chapter-note">信任不是把风险消灭，而是在看清风险之后，仍然决定押这一注。</p>
+        </div>
+      </section>
+
+      <!-- 03 三个误解 -->
+      <section class="slide" id="myths" data-slide data-chapter="三个误解" aria-label="三个误解">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">03</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">先拆掉三个误会</p>
+              <h2>三个误会，<span class="nowrap">都会让你把押注下错地方</span></h2>
+              <p class="chapter-head__lead">信任不是人品鉴定，也不是一次性的礼物。三个常见说法，各自漏掉了一半。</p>
+            </div>
+          </header>
+
+          <ol class="myths">
+            <li class="myth">
+              <span class="myth__no" aria-hidden="true">误解 01</span>
+              <div class="myth__body">
+                <h3>信任 = 关系好</h3>
+                <p>关系好只说明你们愿意靠近；信任要看你敢不敢把事交出去。饭桌上聊得来的人，也可能在截止日前一天消失。</p>
+              </div>
+              <p class="myth__truth"><span>其实</span>关系是入口，可预期才是抵押物。</p>
+            </li>
+            <li class="myth">
+              <span class="myth__no" aria-hidden="true">误解 02</span>
+              <div class="myth__body">
+                <h3>信任 = 靠一次大事</h3>
+                <p>一次漂亮的救场会被记住，但日常的小承诺才决定余额。大事像广告，小事才是账目；广告会被遗忘，账目不会。</p>
+              </div>
+              <p class="myth__truth"><span>其实</span>信任是被一串小事记出来的，不是被一次感动出来的。</p>
+            </li>
+            <li class="myth">
+              <span class="myth__no" aria-hidden="true">误解 03</span>
+              <div class="myth__body">
+                <h3>信任 = 破了就没了</h3>
+                <p>破裂不等于清零。能力型失误可以修，诚实型隐瞒更难修；修复需要承认、解释、补偿和观察，而不是一句「你相信我」。</p>
+              </div>
+              <p class="myth__truth"><span>其实</span>信任会破，也会回；关键在修复的顺序，不在道歉的音量。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 04 模型 A：ABI 三柱 -->
+      <section class="slide" id="model-1" data-slide data-chapter="模型 · ABI" aria-label="ABI 三柱">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">04</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">模型 A · 可信度的三根柱子</p>
+              <h2>信任有三根柱子：<span class="nowrap">做得到、为我好、说真话</span></h2>
+              <p class="chapter-head__lead">Mayer、Davis 与 Schoorman 把可信度拆成能力、善意、诚实三个维度。少一根，信任就换一种形状。</p>
+            </div>
+          </header>
+
+          <div class="abi" role="group" aria-label="ABI 三柱：能力、善意、诚实">
+            <article class="abi__p">
+              <div class="abi__shaft" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="abi__code"><span>A</span>ABILITY</p>
+              <h3>能力 <span lang="en">Ability</span></h3>
+              <p class="abi__q">「这件事，他做得到吗？」</p>
+              <p class="abi__d">专业、资源、经验，能在承诺的期限内交付；不是「尽力了」，而是「做成了」。</p>
+              <p class="abi__lack"><span>缺这一柱</span>不敢托付，只能围观。</p>
+            </article>
+            <article class="abi__p">
+              <div class="abi__shaft" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="abi__code"><span>B</span>BENEVOLENCE</p>
+              <h3>善意 <span lang="en">Benevolence</span></h3>
+              <p class="abi__q">「他会为我着想吗？」</p>
+              <p class="abi__d">在你不占优势时，他不拿你的代价换自己的方便；你的难处，他不会当成筹码。</p>
+              <p class="abi__lack"><span>缺这一柱</span>能用，但不敢把后背交出去。</p>
+            </article>
+            <article class="abi__p">
+              <div class="abi__shaft" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="abi__code"><span>I</span>INTEGRITY</p>
+              <h3>诚实 <span lang="en">Integrity</span></h3>
+              <p class="abi__q">「他说的是真话吗？」</p>
+              <p class="abi__d">标准一致，坏消息不藏，承诺不随口；当面说的和背后做的，是同一套。</p>
+              <p class="abi__lack"><span>缺这一柱</span>无法验证，只能靠猜。</p>
+            </article>
+          </div>
+          <p class="abi__sum">三柱缺一，信任就换一种形状：<b>能托事</b>、<b>能交心</b>、<b>能验证</b>，是三件不同的事。</p>
+        </div>
+      </section>
+
+      <!-- 05 模型 B：信任账簿 -->
+      <section class="slide" id="model-2" data-slide data-chapter="模型 · 账簿" aria-label="信任账簿">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">05</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">模型 B · 信任账簿</p>
+              <h2>信任像复式账簿：<span class="nowrap">每件小事都记一笔</span></h2>
+              <p class="chapter-head__lead">存款不喧哗，支出也不一定响。余额决定你下次犯错时，对方先听解释，还是先定罪。</p>
+            </div>
+          </header>
+
+          <div class="ledger">
+            <p class="ledger__head"><span>信任账簿 · TRUST LEDGER</span><span>存入 / 支出 · 双栏</span></p>
+            <div class="ledger__cols">
+              <div class="ledger__col">
+                <h3><span>存入</span><b lang="en">DEPOSIT</b></h3>
+                <ul class="ledger__rows">
+                  <li><span class="ledger__label">守时</span><span class="ledger__desc">按约定出现，不让对方等</span><span class="ledger__sign" aria-hidden="true">＋</span></li>
+                  <li><span class="ledger__label">兑现</span><span class="ledger__desc">答应的事有下文，不用追问</span><span class="ledger__sign" aria-hidden="true">＋</span></li>
+                  <li><span class="ledger__label">坏消息提前说</span><span class="ledger__desc">不等烂掉，先让对方有准备</span><span class="ledger__sign" aria-hidden="true">＋</span></li>
+                  <li><span class="ledger__label">承认不知道</span><span class="ledger__desc">不硬撑，不用猜测冒充结论</span><span class="ledger__sign" aria-hidden="true">＋</span></li>
+                </ul>
+              </div>
+              <div class="ledger__col ledger__col--out">
+                <h3><span>支出</span><b lang="en">WITHDRAWAL</b></h3>
+                <ul class="ledger__rows">
+                  <li><span class="ledger__label">迟到</span><span class="ledger__desc">让对方的时间为你的随意买单</span><span class="ledger__sign" aria-hidden="true">－</span></li>
+                  <li><span class="ledger__label">失约</span><span class="ledger__desc">没有交代，也没有补救</span><span class="ledger__sign" aria-hidden="true">－</span></li>
+                  <li><span class="ledger__label">隐瞒</span><span class="ledger__desc">用信息差换自己的安全</span><span class="ledger__sign" aria-hidden="true">－</span></li>
+                  <li><span class="ledger__label">抢功</span><span class="ledger__desc">把共同成果写成个人战绩</span><span class="ledger__sign" aria-hidden="true">－</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="ledger__balance">
+              <p class="ledger__bal"><span>余额</span><b>存入 − 支出</b><i>余额不是对方的口头承诺，是他下一次的实际反应。</i></p>
+              <p class="ledger__law"><span>复利</span>余额越高，容错越大：小失误会被当成意外，而不是人品。<br><span>透支</span>一次隐瞒，可能吞掉很多次守时；之后每句解释都先被怀疑。</p>
+            </div>
+          </div>
+          <p class="chapter-note">账记在对方心里，不记在你自己的本子上——你以为是存款的动作，未必是他收到的。</p>
+        </div>
+      </section>
+
+      <!-- 06 工具箱 -->
+      <section class="slide" id="tools" data-slide data-chapter="工具" aria-label="三件工具">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">06</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">工具箱 · 三件</p>
+              <h2>三件工具，<span class="nowrap">把信任从感觉变成动作</span></h2>
+              <p class="chapter-head__lead">它们分别处理承诺、坏消息和边界。工具不保证对方信任你，但能让你的行为可核对。</p>
+            </div>
+          </header>
+
+          <div class="tools">
+            <article class="tool">
+              <div class="tool__head"><span class="tool__no" aria-hidden="true">01</span><div><h3>小承诺闭环</h3><p class="tool__tag">承诺—交付—确认</p></div></div>
+              <p class="tool__field"><b>什么时候用</b>答应过的小事，尤其是「晚点回你」。</p>
+              <p class="tool__field"><b>怎么做</b>承诺时说清交付物与时间；交付后给结果；请对方确认收到。</p>
+              <p class="tool__eg"><span>例</span>「今晚 8 点前发你修改版，发完请你回个收到。」</p>
+            </article>
+            <article class="tool">
+              <div class="tool__head"><span class="tool__no" aria-hidden="true">02</span><div><h3>坏消息三小时规则</h3><p class="tool__tag">尽量当天 · 最好三小时内</p></div></div>
+              <p class="tool__field"><b>什么时候用</b>发现延期、出错、数字不对。</p>
+              <p class="tool__field"><b>怎么做</b>先说结论与影响，再说原因，最后给下一步与时间。</p>
+              <p class="tool__eg"><span>例</span>「上线推迟一天，影响明早评审；支付回调有问题，下午 3 点前给新时间。」</p>
+            </article>
+            <article class="tool">
+              <div class="tool__head"><span class="tool__no" aria-hidden="true">03</span><div><h3>边界声明</h3><p class="tool__tag">我能做 / 我不能做</p></div></div>
+              <p class="tool__field"><b>什么时候用</b>请求超出能力、权限或时间。</p>
+              <p class="tool__field"><b>怎么做</b>先说我不能做什么，再说我能做什么，最后给替代或时间点。</p>
+              <p class="tool__eg"><span>例</span>「这周做不到每天同步；周五能给完整结果，中间随时留言。」</p>
+            </article>
+          </div>
+          <p class="chapter-note">三件工具的共同点：都不靠表忠心，只靠下一步可核对。</p>
+        </div>
+      </section>
+
+      <!-- 07 代价 -->
+      <section class="slide" id="cost" data-slide data-chapter="代价" aria-label="低信任的代价">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">07</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">算账</p>
+              <h2>信任不够，流程来凑，<span class="nowrap">速度就慢下来</span></h2>
+              <p class="chapter-head__lead">低信任不会停在关系里。它会变成审批、留痕、双签和更长的会；流程补得上动作，补不上真话。</p>
+            </div>
+          </header>
+
+          <div class="cost">
+            <article class="cost__item">
+              <span class="cost__tag">成本 01 · 流程</span>
+              <h3>用审批补信任</h3>
+              <p>不敢放权，就把一个决定拆给更多人看。多出来的不是工作，是等待；速度按等待次数下降，而不是按人数。</p>
+            </article>
+            <article class="cost__item">
+              <span class="cost__tag">成本 02 · 监控</span>
+              <h3>用监控换真话</h3>
+              <p>看板、日报、定位能看见行为，看不见原因。被盯着的人会学会不留痕迹，问题于是更晚才暴露。</p>
+            </article>
+            <article class="cost__item">
+              <span class="cost__tag">成本 03 · 信息差</span>
+              <h3>用隐瞒换安全</h3>
+              <p>隐瞒省下的解释，通常在下次协作时连本带利还回去；重建比建立慢，因为旧证据还在。</p>
+            </article>
+          </div>
+
+          <ol class="chain" aria-label="低信任下的决定链">
+            <li>决定</li>
+            <li>请示</li>
+            <li>复核</li>
+            <li>留痕</li>
+            <li>再执行</li>
+          </ol>
+          <p class="chain__cap">低信任的组织不是没有流程，而是流程在替信任加班。</p>
+        </div>
+      </section>
+
+      <!-- 08 自检 -->
+      <section class="slide" id="check" data-slide data-chapter="自检" aria-label="五句话自检">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">08</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">动手做</p>
+              <h2>五句话，<span class="nowrap">给自己的信任账户打分</span></h2>
+              <p class="chapter-head__lead">1 分＝几乎不符合，5 分＝几乎总能做到。别按「我觉得」打，按最近一个月的事实打。</p>
+            </div>
+          </header>
+
+          <ol class="quiz">
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">01</span>
+              <p>我答应的小事，最近一个月都按时给了下文。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">02</span>
+              <p>最近一次坏消息，我在当天就说了，而不是等它变大。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">03</span>
+              <p>我能对亲近的人说清「我能做」和「我不能做」。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">04</span>
+              <p>我最近一次出错，先承认，再解释。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+            <li class="quiz__item">
+              <span class="quiz__no" aria-hidden="true">05</span>
+              <p>我信任的人里，有人知道我的真实顾虑，而不只是我的结论。</p>
+              <span class="quiz__scale" aria-hidden="true"><b>1</b><i></i><i></i><i></i><i></i><i></i><b>5</b></span>
+            </li>
+          </ol>
+
+          <div class="quiz__score">
+            <p><b>5—10 分</b>先练小承诺闭环：把「晚点回你」改成具体时间。</p>
+            <p><b>11—17 分</b>选一段关系记两周账簿，看清存款和支出各是什么。</p>
+            <p><b>18—25 分</b>账户在运转。把修复四步提前备好，别等透支才用。</p>
+          </div>
+          <p class="chapter-note">分数只描述最近一个月的行为，不评价你这个人。</p>
+        </div>
+      </section>
+
+      <!-- 09 六个练习 01-03 -->
+      <section class="slide" id="practice-1" data-slide data-chapter="练习 1—3" aria-label="六个练习 · 上">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">09</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">可以马上开始 · 1—3</p>
+              <h2>先练三件能当天兑现的小事</h2>
+              <p class="chapter-head__lead">信任的第一层不是交心，是让每次小承诺都有下文。三件都从今天开始。</p>
+            </div>
+          </header>
+
+          <ol class="drills">
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">01</span>
+              <div class="drill__body">
+                <h3>小承诺闭环 <span class="drill__tag">每天 1 件 · 2 分钟</span></h3>
+                <p><b>动作</b>：把一件答应过的小事写进当天清单；交付后给结果，并请对方确认。</p>
+                <p><b>完成标志</b>：对方回了「收到」，或你看见事情已经接上。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">02</span>
+              <div class="drill__body">
+                <h3>坏消息当天说 <span class="drill__tag">每周至少 1 次 · 3 小时内</span></h3>
+                <p><b>动作</b>：一发现延期、出错或数字不对，先发结论与影响，再补原因和下一步。</p>
+                <p><b>完成标志</b>：坏消息在问题变大之前，已经到达该知道的人。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">03</span>
+              <div class="drill__body">
+                <h3>边界声明 <span class="drill__tag">每周 1 次 · 1 句话</span></h3>
+                <p><b>动作</b>：对一个请求回一句「我不能做 X，我能做 Y，时间在 Z」。</p>
+                <p><b>完成标志</b>：对方不用再猜你的能力、权限或时间。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 10 六个练习 04-06 + 修复四步 -->
+      <section class="slide" id="practice-2" data-slide data-chapter="练习 4—6" aria-label="修复四步与练习 4—6">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">10</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">可以马上开始 · 4—6</p>
+              <h2>再练修复、记账与信息差自查</h2>
+              <p class="chapter-head__lead">信任不是一次表现，是一套可重复的账务习惯。修复靠顺序，不靠音量。</p>
+            </div>
+          </header>
+
+          <div class="repair">
+            <p class="repair__head"><span>练习 04 · 修复四步</span><span>承认 — 解释 — 补偿 — 观察</span></p>
+            <ol class="repair__steps">
+              <li><b>01</b><h3>承认</h3><p>先把事实说清：我漏了什么、影响了谁。不先找理由。</p></li>
+              <li><b>02</b><h3>解释</h3><p>说原因，但不把原因当免责；区分「为什么」与「所以不怪我」。</p></li>
+              <li><b>03</b><h3>补偿</h3><p>给可验证的补救：谁、在什么时间、补到什么程度。</p></li>
+              <li><b>04</b><h3>观察</h3><p>约定下一次检查点，让对方看见行为真的变了。</p></li>
+            </ol>
+            <p class="repair__meta"><b>频率</b>发生即做，事后 24 小时内　<b>完成标志</b>四步都说完，并约定一个观察点</p>
+          </div>
+
+          <ol class="drills drills--two">
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">05</span>
+              <div class="drill__body">
+                <h3>信任账簿周记 <span class="drill__tag">每周 1 次 · 10 分钟</span></h3>
+                <p><b>动作</b>：对一段重要关系，写 3 条存入、3 条支出；再写一条下周要补的存款。</p>
+                <p><b>完成标志</b>：你知道余额为什么变成现在这样，而不是只说「感觉变了」。</p>
+              </div>
+            </li>
+            <li class="drill">
+              <span class="drill__no" aria-hidden="true">06</span>
+              <div class="drill__body">
+                <h3>信息差自查 <span class="drill__tag">每月 1 次 · 15 分钟</span></h3>
+                <p><b>动作</b>：列出「我知道但没说」的三件事；挑一件在不伤害他人的前提下补上。</p>
+                <p><b>完成标志</b>：有人因为这条信息，少走了一次弯路。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 11 四周计划 -->
+      <section class="slide" id="plan" data-slide data-chapter="四周计划" aria-label="四周信任计划">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">11</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">把工具变成日程</p>
+              <h2>四周，<span class="nowrap">把信任装进日程</span></h2>
+              <p class="chapter-head__lead">每周三条动作，宁可少，也要做完。信任靠复利，不靠冲刺。</p>
+            </div>
+          </header>
+
+          <div class="plan">
+            <article class="plan__block">
+              <div class="plan__head"><b>第 1 周</b><span>看清</span></div>
+              <ul class="plan__list">
+                <li>列出三段重要关系，各写 3 条最近的存入与支出。</li>
+                <li>选一段最想改善的关系，先只记录、不辩解。</li>
+                <li>找一个人，问一句「最近我有没有让你不好开口？」</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 2 周</b><span>兑现</span></div>
+              <ul class="plan__list">
+                <li>每天完成 1 件小承诺闭环，连续七天。</li>
+                <li>把一次坏消息在当天说完，按结论—影响—原因—下一步。</li>
+                <li>对一个人做边界声明：我能做 / 我不能做。</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 3 周</b><span>修复</span></div>
+              <ul class="plan__list">
+                <li>挑一次旧的小失误，走完承认—解释—补偿—观察。</li>
+                <li>请对方提一个观察点，用来验证你的改变。</li>
+                <li>复盘你的解释：有没有把原因当成免责。</li>
+              </ul>
+            </article>
+            <article class="plan__block">
+              <div class="plan__head"><b>第 4 周</b><span>固化</span></div>
+              <ul class="plan__list">
+                <li>写一次完整账簿周记，比较四周前后的余额变化。</li>
+                <li>删掉一条无效监控或审批，换成一次面对面确认。</li>
+                <li>把「坏消息三小时」写进团队或家庭的约定。</li>
+              </ul>
+            </article>
+          </div>
+          <p class="chapter-note">四周不会让你变成另一个人，只会让身边人多出几个可预期的动作——可预期，正是信任的原料。</p>
+        </div>
+      </section>
+
+      <!-- 12 边界 -->
+      <section class="slide" id="boundaries" data-slide data-chapter="边界" aria-label="信任的边界">
+        <div class="slide__inner">
+          <header class="chapter-head">
+            <div class="chapter-head__index" aria-hidden="true">
+              <span class="chapter-head__no">12</span>
+              <span class="chapter-head__rule"></span>
+            </div>
+            <div class="chapter-head__copy">
+              <p class="chapter-head__kicker">边界</p>
+              <h2>信任有边界，<span class="nowrap">越界就是另一种透支</span></h2>
+              <p class="chapter-head__lead">信任不是把自己交出去，而是把关系里的风险说清楚。边界越明确，押注越经得起时间。</p>
+            </div>
+          </header>
+
+          <ul class="bounds">
+            <li class="bound">
+              <b>信任不是无条件，而是有条件的可撤回。</b>
+              <p>条件可以是时间、权限、金额或某类信息；说清条件，信任才不会变成赌博。</p>
+            </li>
+            <li class="bound">
+              <b>信任不是不设防，而是把防线放在可验证的地方。</b>
+              <p>查证、留记录、设检查点都不丢人；可验证的信任，才经得起长期合作。</p>
+            </li>
+            <li class="bound">
+              <b>信任不是「我为你好」，而是「我尊重你的选择」。</b>
+              <p>越过对方的选择去「替他好」，本质仍是用他的代价满足你的善意。</p>
+            </li>
+            <li class="bound">
+              <b>信任不是一次判定，而是持续更新的证据。</b>
+              <p>一次守时不能封神，一次失误也不必清零；看趋势，也看修复。</p>
+            </li>
+            <li class="bound">
+              <b>信任不是把后果全交给对方，而是清楚哪些后果仍由自己承担。</b>
+              <p>授权不等于卸责；最终责任在哪里，要提前说清。</p>
+            </li>
+          </ul>
+          <p class="chapter-note">本页是知识科普，不构成心理、法律、HR 或投资建议；涉及伤害、欺诈与权力不对等的情形，请优先寻求专业支持与制度保护。</p>
+        </div>
+      </section>
+
+      <!-- 13 章节索引 -->
+      <section class="slide" id="chapters" data-slide data-chapter="索引" aria-label="章节索引">
+        <div class="slide__inner slide__inner--wide">
+          <header class="index-head">
+            <p class="index-head__kicker">手册索引 · 11 站</p>
+            <h2>从任意一站重新进入</h2>
+            <p>每一站都能单独读；连起来，是一套完整的信任动作。</p>
+          </header>
+          <nav class="index-list" aria-label="章节索引">
+            <a class="index-row" href="#what"><span class="index-row__no" aria-hidden="true">02</span><span class="index-row__text"><strong>定义 · 一笔押注</strong><small>不确定下，把后果交出去</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#myths"><span class="index-row__no" aria-hidden="true">03</span><span class="index-row__text"><strong>三个误解</strong><small>关系好、靠大事、破了就没</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#model-1"><span class="index-row__no" aria-hidden="true">04</span><span class="index-row__text"><strong>ABI 三柱</strong><small>能力、善意、诚实</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#model-2"><span class="index-row__no" aria-hidden="true">05</span><span class="index-row__text"><strong>信任账簿</strong><small>存入、支出、余额与透支</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#tools"><span class="index-row__no" aria-hidden="true">06</span><span class="index-row__text"><strong>三件工具</strong><small>小承诺、坏消息、边界声明</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#cost"><span class="index-row__no" aria-hidden="true">07</span><span class="index-row__text"><strong>低信任的代价</strong><small>流程补信任，监控换真话</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#check"><span class="index-row__no" aria-hidden="true">08</span><span class="index-row__text"><strong>五句话自检</strong><small>看你在哪一档</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#practice-1"><span class="index-row__no" aria-hidden="true">09</span><span class="index-row__text"><strong>练习 1—3</strong><small>小承诺、坏消息、边界</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#practice-2"><span class="index-row__no" aria-hidden="true">10</span><span class="index-row__text"><strong>练习 4—6</strong><small>修复四步、账簿周记、信息差</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#plan"><span class="index-row__no" aria-hidden="true">11</span><span class="index-row__text"><strong>四周计划</strong><small>看清、兑现、修复、固化</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+            <a class="index-row" href="#boundaries"><span class="index-row__no" aria-hidden="true">12</span><span class="index-row__text"><strong>边界</strong><small>五条不能越的线</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
+          </nav>
+          <div class="index-cta">
+            <p>这一册翻完了。去 life100 看看，或回主站选别的主题。</p>
+            <a class="btn btn--primary" href="https://life100.ideahunt.top/">去 life100.ideahunt.top <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 资料与结尾 -->
+      <section class="slide slide--closing" id="sources" data-slide data-chapter="资料" aria-label="资料与说明">
+        <div class="slide__inner">
+          <p class="slide-tag">资料与说明</p>
+          <h2 class="sources__title">每一处都回到原文</h2>
+          <ul class="sources">
+            <li>Mayer, Davis &amp; Schoorman（1995），〈An Integrative Model of Organizational Trust〉，<em>Academy of Management Review</em><span class="src-note">：把可信度拆成能力、善意、诚实，并把信任定义为愿意承担脆弱性。</span></li>
+            <li>Rousseau, Sitkin, Burt &amp; Camerer（1998），〈Not So Different After All〉，<em>Academy of Management Review</em><span class="src-note">：信任是在不确定与脆弱性下，对他人意图或行为的积极期望。</span></li>
+            <li>Fukuyama（1995），《Trust: The Social Virtues and the Creation of Prosperity》<span class="src-note">：信任来自共同体中可预期的诚实与合作规范。</span></li>
+            <li>Sztompka（1999），《Trust: A Sociological Theory》<span class="src-note">：把信任看作对他人未来行动的押注，核心是不确定。</span></li>
+            <li>Covey（2006），《The Speed of Trust》<span class="src-note">：用「信任账户」讲存入与取出，强调行为可以重复。</span></li>
+            <li>Kim, Ferrin, Cooper &amp; Dirks（2004），〈Removing the Shadow of Suspicion〉，<em>Journal of Applied Psychology</em><span class="src-note">：能力型与诚实型违规的修复方式不同，道歉与否认的效果也不同。</span></li>
+            <li>Lewicki &amp; Bunker（1996），〈Developing and Maintaining Trust in Work Relationships〉<span class="src-note">：信任从计算型、知识型到认同型，靠时间与证据累积。</span></li>
+            <li>Kramer &amp; Tyler（1996），《Trust in Organizations》<span class="src-note">：组织中的信任与控制、监控之间的张力，是这本书的核心议题之一。</span></li>
+            <li>Zand（1972），〈Trust and Managerial Problem Solving〉，<em>Administrative Science Quarterly</em><span class="src-note">：低信任会减少信息分享，高信任更愿意把问题摆上桌。</span></li>
+          </ul>
+          <p class="sources__note">本页是引玉 ideahunt 的独立主题页；没有虚构数据、伪造引言或外部图片。主视觉由排版、CSS 几何与内联图形构成。</p>
+          <div class="closing-links">
+            <a class="closing__domain" href="https://life100.ideahunt.top/">life100.ideahunt.top <span aria-hidden="true">↗</span></a>
+            <a class="closing__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="closing__line">引玉 ideahunt · 一个主题，一个世界。</p>
+          <p class="closing__meta">© <span data-year>2026</span> 引玉 ideahunt. 本页为独立主题页。</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="deck-nav deck-nav--std" aria-label="翻页导航">
+    <p class="deck-nav__brand"><span>引玉 ideahunt</span><b>一个主题，一个世界</b></p>
+    <div class="deck-nav__controls">
+      <button class="deck-nav__btn" type="button" data-deck-prev aria-label="上一页"><span aria-hidden="true">←</span></button>
+      <div class="deck-nav__ticks" data-deck-ticks role="group" aria-label="页面进度"></div>
+      <button class="deck-nav__btn" type="button" data-deck-next aria-label="下一页"><span aria-hidden="true">→</span></button>
+    </div>
+    <p class="deck-nav__meta"><span>© <i data-year>2026</i> 引玉 ideahunt</span><b>版权保留</b></p>
+  </nav>
+</body>
+</html>

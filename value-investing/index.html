@@ -34,20 +34,25 @@
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="deck-bar">
+  <header class="deck-bar deck-bar--std">
     <div class="deck-bar__inner">
-      <a class="brand" href="https://www.ideahunt.top/" aria-label="引玉 ideahunt 主站">
-        <span class="brand__mark" aria-hidden="true"></span>
-        <span class="brand__name">引玉</span>
-        <span class="brand__domain">ideahunt.top</span>
+      <a class="brand" href="https://www.ideahunt.top/" aria-label="返回引玉 ideahunt 主站">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 2.5v19M2.5 12h19"/><path d="M12 6.6l1.5 3.9 3.9 1.5-3.9 1.5L12 17.4l-1.5-3.9L6.6 12l3.9-1.5z"/></svg>
+        </span>
+        <span class="brand__wordmark"><span class="brand__name">引玉 ideahunt</span></span>
       </a>
-      <span class="deck-bar__rule" aria-hidden="true"></span>
-      <a class="deck-bar__ideas" href="https://ideas.ideahunt.top/">ideas<span aria-hidden="true">↗</span></a>
-      <div class="deck-bar__meta">
-        <p class="deck-bar__chapter" data-deck-chapter>序幕</p>
-        <p class="deck-bar__count"><b data-deck-now>01</b><span aria-hidden="true">/</span><i data-deck-total>12</i></p>
+      <div class="deck-bar__actions">
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://www.ideahunt.top/" aria-label="打开 www.ideahunt.top"><span>www<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <a class="deck-bar__link" href="https://life100.ideahunt.top/" aria-label="打开 life100.ideahunt.top"><span>life100<span class="deck-bar__link-domain">.ideahunt.top</span></span><span aria-hidden="true">↗</span></a>
+        <span class="deck-bar__sep" aria-hidden="true">｜</span>
+        <button class="deck-bar__share" type="button" data-share aria-label="分享给朋友">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg>
+          <span class="deck-bar__share-text">分享给朋友</span>
+        </button>
       </div>
-      <button class="deck-bar__share" type="button" data-share aria-label="分享本主题页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg></button>
     </div>
     <div class="deck-bar__progress" aria-hidden="true"><i data-deck-bar></i></div>
   </header>
@@ -470,8 +475,8 @@
             <a class="index-row" href="#checklist"><span class="index-row__no" aria-hidden="true">10</span><span class="index-row__text"><strong>买入清单</strong><small>六个格子全打勾</small></span><span class="index-row__arrow" aria-hidden="true">→</span></a>
           </nav>
           <div class="index-cta">
-            <p>这一课讲完了。下一站，去 ideas 看看，或回主站选别的主题。</p>
-            <a class="btn btn--primary" href="https://ideas.ideahunt.top/">去 ideas.ideahunt.top <span aria-hidden="true">↗</span></a>
+            <p>这一课讲完了。下一站，去 life100 看看，或回主站选别的主题。</p>
+            <a class="btn btn--primary" href="https://life100.ideahunt.top/">去 life100.ideahunt.top <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -493,7 +498,7 @@
           </ul>
           <p class="sources__note">本页是引玉 ideahunt 的独立主题页。</p>
           <div class="closing-links">
-            <a class="closing__domain" href="https://ideas.ideahunt.top/">ideas.ideahunt.top <span aria-hidden="true">↗</span></a>
+            <a class="closing__domain" href="https://life100.ideahunt.top/">life100.ideahunt.top <span aria-hidden="true">↗</span></a>
             <a class="closing__domain" href="https://www.ideahunt.top/">www.ideahunt.top <span aria-hidden="true">↗</span></a>
           </div>
           <p class="closing__line">引玉 ideahunt · 一个主题，一个世界。</p>
@@ -504,10 +509,14 @@
     </div>
   </main>
 
-  <nav class="deck-nav" aria-label="翻页导航">
-    <button class="deck-nav__btn" type="button" data-deck-prev aria-label="上一页"><span aria-hidden="true">←</span></button>
-    <div class="deck-nav__ticks" data-deck-ticks role="group" aria-label="页面进度"></div>
-    <button class="deck-nav__btn" type="button" data-deck-next aria-label="下一页"><span aria-hidden="true">→</span></button>
+  <nav class="deck-nav deck-nav--std" aria-label="翻页导航">
+    <p class="deck-nav__brand"><span>引玉 ideahunt</span><b>一个主题，一个世界</b></p>
+    <div class="deck-nav__controls">
+      <button class="deck-nav__btn" type="button" data-deck-prev aria-label="上一页"><span aria-hidden="true">←</span></button>
+      <div class="deck-nav__ticks" data-deck-ticks role="group" aria-label="页面进度"></div>
+      <button class="deck-nav__btn" type="button" data-deck-next aria-label="下一页"><span aria-hidden="true">→</span></button>
+    </div>
+    <p class="deck-nav__meta"><span>© <i data-year>2026</i> 引玉 ideahunt</span><b>版权保留</b></p>
   </nav>
 </body>
 </html>
